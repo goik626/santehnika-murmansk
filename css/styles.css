@@ -289,3 +289,98 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 .dev-banner a:hover {
     color: #78350F;
 }
+/* ==================== МОБИЛЬНАЯ АДАПТАЦИЯ (≤768 / ≤480 / ≤360) ==================== */
+html, body { overflow-x: hidden; }
+
+@media (max-width: 768px) {
+    /* Базовые отступы и типографика */
+    .container { padding: 0 12px; }
+    .dev-banner { padding: 6px 12px; font-size: 12px; }
+    .main { padding: 20px 0; }
+    .main__title { font-size: 24px; }
+    .main__subtitle { font-size: 14px; margin-bottom: 24px; }
+    .section-title { font-size: 20px; margin-bottom: 16px; }
+    .breadcrumbs { font-size: 12px; }
+
+    /* Топ-бар: поиск на всю ширину, шрифт 16px (без зума на iOS) */
+    .top-bar__inner { padding: 8px 0; }
+    .top-bar__location { width: 100%; justify-content: center; text-align: center; font-size: 13px; }
+    .top-bar__right { width: 100%; }
+    .top-bar__search { width: 100%; max-width: none; flex: 1; }
+    .top-bar__search-input { flex: 1; width: auto; min-width: 0; padding: 10px 12px; font-size: 16px; }
+    .top-bar__search-btn { padding: 10px 16px; font-size: 16px; }
+
+    /* Шапка: компактная колонка, кнопка каталога во всю ширину */
+    .header { height: auto; }
+    .header__inner { flex-direction: column; align-items: stretch; gap: 12px; padding: 12px 0; }
+    .header__left { width: 100%; gap: 12px; margin-bottom: 0; flex-wrap: wrap; }
+    .catalog { flex: 1; }
+    .catalog__btn { width: 100%; justify-content: center; padding: 12px 16px; font-size: 15px; min-height: 42px; }
+    .catalog__dropdown { left: 0; right: 0; min-width: 0; width: 100%; }
+    .header__right { width: 100%; align-items: stretch; gap: 10px; }
+    .contacts { justify-content: center; }
+    .contacts__phone { font-size: 16px; }
+    .actions { width: 100%; justify-content: center; }
+    .actions .btn { flex: 1; min-height: 40px; display: flex; align-items: center; justify-content: center; }
+
+    /* Выпадающие подсказки поиска — во всю ширину экрана */
+    .search-dropdown { width: calc(100vw - 24px); max-width: calc(100vw - 24px); }
+
+    /* Сетки товаров: 2 колонки, компактные карточки */
+    .catalog-grid, .fav-grid, .categories-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .product-card { padding: 12px; }
+    .product-card__image { height: 90px; font-size: 36px; margin-bottom: 10px; }
+    .product-card__title { font-size: 13px; }
+    .product-card__desc { display: none; }
+    .product-card__footer { flex-direction: column; align-items: stretch; gap: 8px; }
+    .product-card__price { font-size: 16px; text-align: center; }
+    .product-card__footer .btn { width: 100%; min-height: 40px; }
+    .category-card { padding: 16px; }
+    .category-card__icon { font-size: 32px; margin-bottom: 10px; }
+    .category-card__title { font-size: 15px; }
+
+    /* Страница товара: вертикальная раскладка, крупные элементы управления */
+    .product-title { font-size: 20px; margin-bottom: 14px; }
+    .product-layout { gap: 20px; }
+    .product-main-image { height: 220px; font-size: 72px; }
+    .product-meta { flex-wrap: wrap; gap: 8px; }
+    .product-description { font-size: 14px; }
+    .product-specs { padding: 16px; }
+    .product-specs li { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .quantity-cart { flex-wrap: wrap; gap: 10px; }
+    .quantity { flex: 1; }
+    .qty-btn { flex: 1; min-width: 44px; height: 44px; }
+    .qty-input { flex: 1; min-width: 48px; font-size: 16px; }
+    .product-actions .btn--lg { width: 100%; }
+    .product-benefits { gap: 12px; }
+
+    /* Корзина */
+    .cart-table td { flex-wrap: wrap; }
+    .cart-summary { gap: 12px; }
+    .cart-total { display: block; margin-left: 0; margin-top: 4px; }
+
+    /* Избранное */
+    .fav-card__actions { flex-direction: column; }
+    .fav-card__actions .btn { width: 100%; min-height: 40px; }
+
+    /* Модалка заказа: компактные отступы на узком экране */
+    #orderModalOverlay { padding: 8px !important; }
+}
+
+@media (max-width: 480px) {
+    .logo__text { font-size: 16px; }
+    .top-bar__hours { flex-wrap: wrap; justify-content: center; gap: 4px 6px; }
+    .catalog-grid, .fav-grid, .categories-grid { gap: 8px; }
+    .product-card { padding: 10px; }
+    .product-card__title { font-size: 12px; }
+    .btn--sm { padding: 8px 10px; font-size: 12px; }
+    .main__title { font-size: 20px; }
+    .product-title { font-size: 18px; }
+    .product-main-image { height: 180px; font-size: 60px; }
+}
+
+@media (max-width: 360px) {
+    .catalog-grid, .fav-grid, .categories-grid { grid-template-columns: 1fr; }
+    .product-card__image { height: 80px; }
+    .contacts__phone--mobile { display: none; }
+}

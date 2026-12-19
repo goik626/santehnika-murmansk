@@ -439,9 +439,12 @@ document.addEventListener('DOMContentLoaded', function() {
         const onEsc = e => { if (e.key === 'Escape') { overlay.remove(); document.removeEventListener('keydown', onEsc); } };
         document.addEventListener('keydown', onEsc);
 
-        const lbl = 'display:block;font-size:14px;font-weight:600;color:#0f172a;margin-top:14px;';
-        const inp = 'width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;box-sizing:border-box;margin-top:4px;font-family:inherit;';
-        const rad = 'display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #e2e8f0;border-radius:8px;margin-top:6px;cursor:pointer;font-size:14px;background:#fff;';
+        // Адаптив: на мобильных шрифт 16px (iOS не зумит поле) и плотнее отступы
+        const mobile = window.innerWidth <= 768;
+        const fs = mobile ? '16px' : '14px';
+        const lbl = `display:block;font-size:${fs};font-weight:600;color:#0f172a;margin-top:${mobile ? '12px' : '14px'};`;
+        const inp = `width:100%;padding:${mobile ? '12px' : '10px 12px'};border:1px solid #cbd5e1;border-radius:8px;font-size:${fs};box-sizing:border-box;margin-top:4px;font-family:inherit;`;
+        const rad = `display:flex;align-items:center;gap:8px;padding:${mobile ? '11px 12px' : '9px 12px'};border:1px solid #e2e8f0;border-radius:8px;margin-top:6px;cursor:pointer;font-size:${fs};background:#fff;`;
         const btnMain = 'width:100%;margin-top:12px;padding:13px;border:none;border-radius:10px;background:#dc2626;color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;';
         const btnGhost = 'width:100%;margin-top:8px;padding:11px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#334155;font-size:14px;cursor:pointer;font-family:inherit;';
 
@@ -452,7 +455,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const draft = { name: '', phone: '', email: '', comment: '', delivery: 'pickup', address: '', city: '', transport: 'СДЭК', payment: 'cash' };
         function renderForm() {
             overlay.innerHTML = `
-            <div style="background:#fff;border-radius:14px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,0.3);">
+            <div style="background:#fff;border-radius:14px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:${mobile ? '16px' : '24px'};box-shadow:0 20px 50px rgba(0,0,0,0.3);">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                     <h2 style="margin:0;font-size:20px;color:#0f172a;">📋 Оформление заказа</h2>
                     <button type="button" class="ordClose" style="border:none;background:none;font-size:20px;cursor:pointer;color:#64748b;">✕</button>
@@ -539,7 +542,7 @@ document.addEventListener('DOMContentLoaded', function() {
             });
 
             overlay.innerHTML = `
-            <div style="background:#fff;border-radius:14px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,0.3);">
+            <div style="background:#fff;border-radius:14px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:${mobile ? '16px' : '24px'};box-shadow:0 20px 50px rgba(0,0,0,0.3);">
                 <h2 style="margin:0 0 12px;font-size:20px;color:#0f172a;">✅ Подтверждение заказа</h2>
                 <div style="font-size:14px;color:#334155;line-height:1.7;border-bottom:1px solid #e2e8f0;padding-bottom:12px;">
                     <div><strong>Имя:</strong> ${draft.name}</div>
