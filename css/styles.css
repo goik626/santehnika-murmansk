@@ -434,3 +434,49 @@ html, body { overflow-x: hidden; }
     .cookie-modal__title { font-size: 16px; }
     .cookie-modal__text { font-size: 13px; }
 }
+
+/* ==================== ПЛАВНОСТЬ 60–120 Гц ==================== */
+/* Плавная прокрутка (respecting prefers-reduced-motion) */
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+
+/* Аппаратно-ускоренные переходы: только transform/opacity (дёшево для композитора) */
+.product-card, .product-card__image, .product-card__actions,
+.btn, .button, button, a, .nav__link, .catalog__btn,
+.category-card, .hero, .badge {
+    transition-property: transform, opacity;
+    transition-duration: 0.2s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+.product-card { will-change: transform; }
+
+/* Карточка товара: подъём при наведении (GPU-composited) */
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12); }
+.product-card { transform: translateZ(0); backface-visibility: hidden; }
+
+/* Кнопки: лёгкое нажатие */
+.btn:active, .button:active, button:active { transform: scale(0.97); }
+
+/* Изображение карточки (div с эмодзи): плавный zoom при наведении */
+.product-card__image { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.product-card:hover .product-card__image { transform: scale(1.05); }
+
+/* Скрытие анимаций для пользователей с ограничением движения */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Ленивый рендер длинных списков: карточки вне экрана не перерисовываются */
+.product-card { content-visibility: auto; contain-intrinsic-size: 0 340px; }
+
+/* Инерционный скролл на iOS для прокручиваемых контейнеров */
+.search-dropdown, .catalog-grid, .products-section { -webkit-overflow-scrolling: touch; }
+
+/* Узкие переходы только для оверлеев/выпадающих списков: transform+opacity */
+.search-dropdown, .cookie-banner, .modal-overlay, .cookie-modal-overlay { transition-property: transform, opacity; transition-duration: 0.2s; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }

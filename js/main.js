@@ -333,14 +333,19 @@ document.addEventListener('DOMContentLoaded', function() {
             searchForm.appendChild(searchDropdown);
         };
 
+        // Дебаунс 130 мс: фильтруем по базе только после паузы в наборе
+        let searchDebounceTimer = null;
         searchInputEl.addEventListener('input', () => {
-            const q = searchInputEl.value.trim().toLowerCase();
-            if (!q) { closeSearchDropdown(); return; }
-            const matches = Object.keys(productsDB).filter(id => {
-                const p = productsDB[id];
-                return [p.title, p.brand, p.sku].some(field => String(field).toLowerCase().includes(q));
-            }).slice(0, 7).map(id => ({ id, p: productsDB[id] }));
-            showSearchDropdown(matches, q);
+            clearTimeout(searchDebounceTimer);
+            searchDebounceTimer = setTimeout(() => {
+                const q = searchInputEl.value.trim().toLowerCase();
+                if (!q) { closeSearchDropdown(); return; }
+                const matches = Object.keys(productsDB).filter(id => {
+                    const p = productsDB[id];
+                    return [p.title, p.brand, p.sku].some(field => String(field).toLowerCase().includes(q));
+                }).slice(0, 7).map(id => ({ id, p: productsDB[id] }));
+                showSearchDropdown(matches, q);
+            }, 130);
         });
 
         // Скрытие подсказок: клик вне формы поиска или Escape
