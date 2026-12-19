@@ -559,6 +559,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div id="ordSendError" style="display:none;margin-top:10px;padding:10px 12px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;color:#b91c1c;font-size:13px;line-height:1.6;"></div>
                 <button type="button" id="ordConfirmBtn" style="${btnMain}">Подтвердить заказ</button>
                 <button type="button" id="ordBackBtn" style="${btnGhost}">← Вернуться к данным</button>
+                <p style="font-size:12px;color:var(--color-text-light);text-align:center;margin-top:8px;">Нажимая кнопку „Подтвердить заказ“, вы даёте согласие на обработку персональных данных (ФЗ-152) для связи по вашему заказу.</p>
                 <input type="text" id="ordBotcheck" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;">
             </div>`;
 
@@ -665,4 +666,53 @@ document.addEventListener('DOMContentLoaded', function() {
         renderForm();
     };
     console.log('✅ v4.0 Cart & Fav Fixed');
+
+    // ==================== COOKIE-УВЕДОМЛЕНИЕ (все страницы) ====================
+    const COOKIE_KEY = 'santehnika_cookies_accepted';
+    function acceptCookies() {
+        try { localStorage.setItem(COOKIE_KEY, 'true'); } catch (e) {}
+        const banner = document.getElementById('cookieBanner');
+        if (banner) banner.remove();
+    }
+    function showCookieModal() {
+        if (document.getElementById('cookieModalOverlay')) return;
+        const modal = document.createElement('div');
+        modal.id = 'cookieModalOverlay';
+        modal.className = 'cookie-modal-overlay';
+        modal.innerHTML = `
+            <div class="cookie-modal">
+                <h3 class="cookie-modal__title">🍪 Об использовании файлов cookie</h3>
+                <div class="cookie-modal__text">
+                    <p>ООО «Сантехника и Вентиляция» (г. Мурманск, пр-кт Кольский, д. 174, к. 1) использует файлы cookie и локальное хранилище браузера (localStorage) исключительно для технических нужд:</p>
+                    <ul>
+                        <li>сохранение корзины и избранного в вашем браузере;</li>
+                        <li>запоминание принятия данного уведомления;</li>
+                        <li>корректное отображение сайта.</li>
+                    </ul>
+                    <p>Рекламные и аналитические трекеры не используются.</p>
+                    <p>При оформлении заказа указанные вами имя и телефон обрабатываются исключительно для связи по вашему заказу в соответствии с ФЗ-152 «О персональных данных».</p>
+                </div>
+                <button type="button" class="cookie-modal__close">Понятно, закрыть</button>
+            </div>`;
+        document.body.appendChild(modal);
+        modal.querySelector('.cookie-modal__close').addEventListener('click', () => { modal.remove(); acceptCookies(); });
+        modal.addEventListener('click', e => { if (e.target === modal) { modal.remove(); acceptCookies(); } });
+    }
+    (function initCookieBanner() {
+        let accepted = false;
+        try { accepted = localStorage.getItem(COOKIE_KEY) === 'true'; } catch (e) {}
+        if (accepted) return;
+        const banner = document.createElement('div');
+        banner.id = 'cookieBanner';
+        banner.className = 'cookie-banner';
+        banner.innerHTML = `
+            <div class="cookie-banner__text">Мы используем файлы cookie и хранилище браузера для работы корзины, избранного и корректного отображения сайта. Продолжая пользоваться сайтом, вы соглашаетесь с этим.</div>
+            <div class="cookie-banner__actions">
+                <button type="button" class="cookie-banner__more">Подробнее</button>
+                <button type="button" class="cookie-banner__ok">Хорошо</button>
+            </div>`;
+        document.body.appendChild(banner);
+        banner.querySelector('.cookie-banner__more').addEventListener('click', showCookieModal);
+        banner.querySelector('.cookie-banner__ok').addEventListener('click', acceptCookies);
+    })();
 });
