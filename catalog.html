@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог товаров | Сантехника и Вентиляция</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container top-bar__inner">
+            <div class="top-bar__location">
+                <svg class="top-bar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span class="top-bar__address">г. Мурманск, пр-кт. Кольский, дом 174, к. 1</span>
+            </div>
+            <div class="top-bar__right">
+                <div class="top-bar__schedule">
+                    <svg class="top-bar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <div class="top-bar__hours"><span>Пн-Пт: 9:00–18:00</span><span class="top-bar__sep">|</span><span>Сб: 10:00–17:00</span><span class="top-bar__sep">|</span><span class="top-bar__day-off">Вс: выходной</span></div>
+                </div>
+                 <form class="top-bar__search" id="searchForm">
+                 <input type="text" class="top-bar__search-input" placeholder="Введите артикул (напр. RH-1620)...">
+                 <button type="submit" class="top-bar__search-btn">🔍</button>
+                 </form>
+            </div>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container header__inner">
+            <div class="header__left">
+                <a href="index.html" class="logo">
+                    <div class="logo__text"><span class="logo__part logo__blue">САН</span><span class="logo__part logo__red">Т</span><span class="logo__part logo__white">ехника</span><br><span class="logo__part logo__red">и</span><span class="logo__part logo__white">ВЕН</span><span class="logo__part logo__red">Т</span><span class="logo__part logo__yellow">ИЛЯЦИЯ</span></div>
+                </a>
+                <div class="catalog">
+                    <button class="catalog__btn" id="catalogBtn" type="button"><span class="catalog__icon"></span> Каталог товаров <span class="catalog__arrow">▼</span></button>
+                    <div class="catalog__dropdown" id="catalogDropdown">
+                        <a href="catalog.html" class="catalog__item" onclick="showAllCategories(); return false;"> Все категории</a>
+                        <a href="#pipes" class="catalog__item" onclick="filterCategory('pipes'); return false;">🔩 Трубы и фитинги</a>
+                        <a href="#radiators" class="catalog__item" onclick="filterCategory('radiators'); return false;"> Арматура для радиаторов</a>
+                        <a href="#pumps" class="catalog__item" onclick="filterCategory('pumps'); return false;">⚙️ Насосное оборудование</a>
+                        <a href="#ventilation" class="catalog__item" onclick="filterCategory('ventilation'); return false;">💨 Вентиляция и климат</a>
+                        <a href="#boilers" class="catalog__item" onclick="filterCategory('boilers'); return false;">🔥 Котлы и котельные</a>
+                        <a href="#towel" class="catalog__item" onclick="filterCategory('towel'); return false;">🚿 Полотенцесушители</a>
+                        <a href="#valves" class="catalog__item" onclick="filterCategory('valves'); return false;">🔧 Запорная арматура</a>
+                        <a href="#devices" class="catalog__item" onclick="filterCategory('devices'); return false;">📊 Измерительные приборы</a>
+                    </div>
+                </div>
+            </div>
+            <nav class="header__nav">
+                <a href="index.html" class="nav__link">Главная</a>
+                <a href="catalog.html" class="nav__link active">Каталог</a>
+                <a href="#" class="nav__link">Бренды</a>
+                <a href="delivery.html" class="nav__link">Доставка</a>
+                <a href="contacts.html" class="nav__link">Контакты</a>
+            </nav>
+            <div class="header__right">
+                <div class="contacts">
+                    <a href="tel:+78152520074" class="contacts__phone">+7 (8152) 52-00-74</a>
+                    <span class="contacts__sep">|</span>
+                    <a href="tel:+79217348065" class="contacts__phone contacts__phone--mobile">+7 (921) 734-80-65</a>
+                </div>
+                <div class="actions">
+                    <a href="favorites.html" class="btn btn--outline" id="favBtn">♡ Избранное <span class="cart__count" id="favCount" style="display:none;">0</span></a>
+                    <button class="btn btn--cart" id="cartBtn">🛒 Корзина <span class="cart__count" id="cartCount">0</span></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main catalog-main">
+        <div class="container">
+            <h1 class="main__title" id="pageTitle">Каталог товаров</h1>
+            <p class="main__subtitle" id="pageSubtitle">Весь ассортимент инженерной сантехники и вентиляционного оборудования</p>
+            <nav class="breadcrumbs" id="breadcrumbs"><a href="index.html">Главная</a> <span>/</span><span class="breadcrumbs__current">Каталог</span></nav>
+            <button class="btn btn--back" id="btnBack" onclick="showAllCategories()" style="display:none; margin-bottom: 24px;">← Назад к категориям</button>
+
+            <div class="categories-grid" id="categoriesView">
+                <a href="#" class="category-card" onclick="filterCategory('pipes'); return false;"><div class="category-card__icon">🔩</div><h3 class="category-card__title">Трубы и фитинги</h3><p class="category-card__desc">Полипропилен, сшитый полиэтилен, металлопластик, медные трубы</p><div class="category-card__count">6 товаров</div></a>
+                <a href="#" class="category-card" onclick="filterCategory('radiators'); return false;"><div class="category-card__icon">🔥</div><h3 class="category-card__title">Арматура для радиаторов</h3><p class="category-card__desc">Термоголовки, краны, клапаны, узлы подключения</p><div class="category-card__count">4 товара</div></a>
+                <a href="#" class="category-card" onclick="filterCategory('pumps'); return false;"><div class="category-card__icon">⚙️</div><h3 class="category-card__title">Насосное оборудование</h3><p class="category-card__desc">Циркуляционные, скважинные, дренажные насосы</p><div class="category-card__count">4 товара</div></a>
+                <a href="#" class="category-card" onclick="filterCategory('ventilation'); return false;"><div class="category-card__icon">💨</div><h3 class="category-card__title">Вентиляция и климат</h3><p class="category-card__desc">Воздуховоды, вентиляторы, рекуператоры</p><div class="category-card__count">4 товара</div></a>
+                <a href="#" class="category-card" onclick="filterCategory('boilers'); return false;"><div class="category-card__icon">🔥</div><h3 class="category-card__title">Котлы и котельные</h3><p class="category-card__desc">Газовые, электрические, твердотопливные котлы</p><div class="category-card__count">4 товара</div></a>
+                <a href="#" class="category-card" onclick="filterCategory('towel'); return false;"><div class="category-card__icon">🚿</div><h3 class="category-card__title">Полотенцесушители</h3><p class="category-card__desc">Водяные и электрические сушилки для ванной</p><div class="category-card__count">4 товара</div></a>
+                <a href="#" class="category-card" onclick="filterCategory('valves'); return false;"><div class="category-card__icon">🔧</div><h3 class="category-card__title">Запорная арматура</h3><p class="category-card__desc">Шаровые краны, вентили, задвижки, клапаны</p><div class="category-card__count">4 товара</div></a>
+                <a href="#" class="category-card" onclick="filterCategory('devices'); return false;"><div class="category-card__icon"></div><h3 class="category-card__title">Измерительные приборы</h3><p class="category-card__desc">Манометры, термометры, счётчики воды</p><div class="category-card__count">4 товара</div></a>
+            </div>
+
+            <div class="products-view" id="productsView" style="display:none;">
+                <!-- Трубы и фитинги -->
+                <div class="products-section" id="cat-pipes"><h2 class="section-title">Трубы и фитинги</h2><div class="catalog-grid">
+                    <a href="product.html?id=rehaupexa" class="product-card"><div class="product-card__image">🔩</div><div class="product-card__brand">Rehau</div><h3 class="product-card__title">Труба PEX-a RAUTITAN 16x2.0 мм</h3><p class="product-card__desc">Сшитый полиэтилен для отопления. Бухта 50 м.</p><div class="product-card__footer"><span class="product-card__price">4 850 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('rehaupexa');">В корзину</button></div></a>
+                    <a href="product.html?id=valtecfiber" class="product-card"><div class="product-card__image">🔧</div><div class="product-card__brand">Valtec</div><h3 class="product-card__title">Труба PP-Fiber 20x3.4 мм</h3><p class="product-card__desc">Полипропилен, армированный стекловолокном.</p><div class="product-card__footer"><span class="product-card__price">89 ₽/м</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('valtecfiber');">В корзину</button></div></a>
+                    <a href="product.html?id=valtecfitting" class="product-card"><div class="product-card__image">⚙️</div><div class="product-card__brand">Valtec</div><h3 class="product-card__title">Фитинг переходной 20x1/2" НР</h3><p class="product-card__desc">Латунная резьба, полипропиленовый корпус.</p><div class="product-card__footer"><span class="product-card__price">65 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('valtecfitting');">В корзину</button></div></a>
+                    <a href="product.html?id=fvplast" class="product-card"><div class="product-card__image">🔌</div><div class="product-card__brand">FV-Plast</div><h3 class="product-card__title">Муфта соединительная 25 мм</h3><p class="product-card__desc">Чешский полипропилен. Для сварки встык.</p><div class="product-card__footer"><span class="product-card__price">42 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('fvplast');">В корзину</button></div></a>
+                    <a href="product.html?id=mpmetal" class="product-card"><div class="product-card__image">🪛</div><div class="product-card__brand">VALTEC</div><h3 class="product-card__title">Труба металлопластиковая 16 мм</h3><p class="product-card__desc">PEX-AL-PEX. Для тёплого пола. Бухта 200 м.</p><div class="product-card__footer"><span class="product-card__price">52 ₽/м</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('mpmetal');">В корзину</button></div></a>
+                    <a href="product.html?id=coppermep" class="product-card"><div class="product-card__image">🟤</div><div class="product-card__brand">KME</div><h3 class="product-card__title">Труба медная 15 мм</h3><p class="product-card__desc">Мягкая, в бухте. Для кондиционирования.</p><div class="product-card__footer"><span class="product-card__price">380 ₽/м</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('coppermep');">В корзину</button></div></a>
+                </div></div>
+
+                <!-- Арматура для радиаторов -->
+                <div class="products-section" id="cat-radiators"><h2 class="section-title">Арматура для радиаторов</h2><div class="catalog-grid">
+                    <a href="product.html?id=danfossthermo" class="product-card"><div class="product-card__image">🔥</div><div class="product-card__brand">Danfoss</div><h3 class="product-card__title">Термоголовка RTS 15-0132</h3><p class="product-card__desc">Жидкостная, с выносным датчиком.</p><div class="product-card__footer"><span class="product-card__price">1 450 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('danfossthermo');">В корзину</button></div></a>
+                    <a href="product.html?id=oventropunit" class="product-card"><div class="product-card__image">🔧</div><div class="product-card__brand">Oventrop</div><h3 class="product-card__title">Узел нижнего подключения</h3><p class="product-card__desc">Для стальных панельных радиаторов. Хром.</p><div class="product-card__footer"><span class="product-card__price">2 890 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('oventropunit');">В корзину</button></div></a>
+                    <a href="product.html?id=valtecvalve" class="product-card"><div class="product-card__image">⚙️</div><div class="product-card__brand">Valtec</div><h3 class="product-card__title">Термостатический вентиль 1/2"</h3><p class="product-card__desc">Прямой, латунный. Для радиаторов.</p><div class="product-card__footer"><span class="product-card__price">580 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('valtecvalve');">В корзину</button></div></a>
+                    <a href="product.html?id=herzcrane" class="product-card"><div class="product-card__image"></div><div class="product-card__brand">HERZ</div><h3 class="product-card__title">Кран шаровой с термостатом</h3><p class="product-card__desc">Автоматическая регулировка. 1/2".</p><div class="product-card__footer"><span class="product-card__price">1 200 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('herzcrane');">В корзину</button></div></a>
+                </div></div>
+
+                <!-- Насосное оборудование -->
+                <div class="products-section" id="cat-pumps"><h2 class="section-title">Насосное оборудование</h2><div class="catalog-grid">
+                    <a href="product.html?id=grundfosups" class="product-card"><div class="product-card__image">⚙️</div><div class="product-card__brand">Grundfos</div><h3 class="product-card__title">Насос циркуляционный UPS 25-40</h3><p class="product-card__desc">Для систем отопления. 45 Вт.</p><div class="product-card__footer"><span class="product-card__price">6 200 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('grundfosups');">В корзину</button></div></a>
+                    <a href="product.html?id=wiloyonos" class="product-card"><div class="product-card__image">💧</div><div class="product-card__brand">Wilo</div><h3 class="product-card__title">Насос Yonos PARA 25/6-130</h3><p class="product-card__desc">Электронный, авторегулировка.</p><div class="product-card__footer"><span class="product-card__price">12 500 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('wiloyonos');">В корзину</button></div></a>
+                    <a href="product.html?id=dzhilexstation" class="product-card"><div class="product-card__image">📦</div><div class="product-card__brand">Джилекс</div><h3 class="product-card__title">Насосная станция Джамбо 70/50</h3><p class="product-card__desc">Для скважин и колодцев.</p><div class="product-card__footer"><span class="product-card__price">14 800 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('dzhilexstation');">В корзину</button></div></a>
+                    <a href="product.html?id=pedrollodrain" class="product-card"><div class="product-card__image">🔩</div><div class="product-card__brand">Pedrollo</div><h3 class="product-card__title">Насос дренажный PCP 250</h3><p class="product-card__desc">Для откачки грязной воды.</p><div class="product-card__footer"><span class="product-card__price">4 300 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('pedrollodrain');">В корзину</button></div></a>
+                </div></div>
+
+                <!-- Вентиляция и климат -->
+                <div class="products-section" id="cat-ventilation"><h2 class="section-title">Вентиляция и климат</h2><div class="catalog-grid">
+                    <a href="product.html?id=systemairfan" class="product-card"><div class="product-card__image">💨</div><div class="product-card__brand">Systemair</div><h3 class="product-card__title">Вентилятор канальный TD 250</h3><p class="product-card__desc">Тихий, для воздуховодов 250 мм.</p><div class="product-card__footer"><span class="product-card__price">8 900 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('systemairfan');">В корзину</button></div></a>
+                    <a href="product.html?id=ventsrecuperator" class="product-card"><div class="product-card__image">🌀</div><div class="product-card__brand">Vents</div><h3 class="product-card__title">Рекуператор ВУТ 400</h3><p class="product-card__desc">Приточно-вытяжная с рекуперацией.</p><div class="product-card__footer"><span class="product-card__price">32 000 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('ventsrecuperator');">В корзину</button></div></a>
+                    <a href="product.html?id=airduthcduct" class="product-card"><div class="product-card__image">📦</div><div class="product-card__brand">AirDuct</div><h3 class="product-card__title">Воздуховод гибкий 125 мм</h3><p class="product-card__desc">Алюминиевый, с утеплением. 10 м.</p><div class="product-card__footer"><span class="product-card__price">1 200 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('airduthcduct');">В корзину</button></div></a>
+                    <a href="product.html?id=ventsgrille" class="product-card"><div class="product-card__image">🔳</div><div class="product-card__brand">Vents</div><h3 class="product-card__title">Решётка вентиляционная 150x150</h3><p class="product-card__desc">Белая, с обратным клапаном.</p><div class="product-card__footer"><span class="product-card__price">280 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('ventsgrille');">В корзину</button></div></a>
+                </div></div>
+
+                <!-- Котлы и котельные -->
+                <div class="products-section" id="cat-boilers"><h2 class="section-title">Котлы и котельные</h2><div class="catalog-grid">
+                    <a href="product.html?id=baxieco" class="product-card"><div class="product-card__image"></div><div class="product-card__brand">Baxi</div><h3 class="product-card__title">Котёл газовый ECO Nova 24F</h3><p class="product-card__desc">Двухконтурный, настенный. 24 кВт.</p><div class="product-card__footer"><span class="product-card__price">42 000 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('baxieco');">В корзину</button></div></a>
+                    <a href="product.html?id=prothermscat" class="product-card"><div class="product-card__image">⚡</div><div class="product-card__brand">Protherm</div><h3 class="product-card__title">Котёл электрический Скат 9 KE</h3><p class="product-card__desc">9 кВт. Для отопления и ГВС.</p><div class="product-card__footer"><span class="product-card__price">28 500 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('prothermscat');">В корзину</button></div></a>
+                    <a href="product.html?id=stropuvas20" class="product-card"><div class="product-card__image">🪵</div><div class="product-card__brand">Stropuva</div><h3 class="product-card__title">Котёл твердотопливный S20</h3><p class="product-card__desc">20 кВт. Длительного горения.</p><div class="product-card__footer"><span class="product-card__price">65 000 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('stropuvas20');">В корзину</button></div></a>
+                    <a href="product.html?id=hoffmanngroup" class="product-card"><div class="product-card__image">📦</div><div class="product-card__brand">Hoffmann</div><h3 class="product-card__title">Группа безопасности котла 3/4"</h3><p class="product-card__desc">Манометр, воздухоотводчик, клапан.</p><div class="product-card__footer"><span class="product-card__price">3 200 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('hoffmanngroup');">В корзину</button></div></a>
+                </div></div>
+
+                <!-- Полотенцесушители -->
+                <div class="products-section" id="cat-towel"><h2 class="section-title">Полотенцесушители</h2><div class="catalog-grid">
+                    <a href="product.html?id=terminuseuromix" class="product-card"><div class="product-card__image">🚿</div><div class="product-card__brand">Terminus</div><h3 class="product-card__title">Полотенцесушитель Евромикс 500x800</h3><p class="product-card__desc">Водяной, лесенка. Нерж. сталь 304.</p><div class="product-card__footer"><span class="product-card__price">8 900 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('terminuseuromix');">В корзину</button></div></a>
+                    <a href="product.html?id=energyelectric" class="product-card"><div class="product-card__image"></div><div class="product-card__brand">Energy</div><h3 class="product-card__title">Электрический E 500</h3><p class="product-card__desc">С таймером. 300 Вт.</p><div class="product-card__footer"><span class="product-card__price">12 500 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('energyelectric');">В корзину</button></div></a>
+                    <a href="product.html?id=sunerzhabohema" class="product-card"><div class="product-card__image">🪜</div><div class="product-card__brand">Сунержа</div><h3 class="product-card__title">Полотенцесушитель Богема 600x400</h3><p class="product-card__desc">Водяной, М-образный. Хром.</p><div class="product-card__footer"><span class="product-card__price">5 400 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('sunerzhabohema');">В корзину</button></div></a>
+                    <a href="product.html?id=terminuskit" class="product-card"><div class="product-card__image">🔧</div><div class="product-card__brand">Terminus</div><h3 class="product-card__title">Комплект подключения П-образный</h3><p class="product-card__desc">Латунь, хром. 1/2".</p><div class="product-card__footer"><span class="product-card__price">1 800 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('terminuskit');">В корзину</button></div></a>
+                </div></div>
+
+                <!-- Запорная арматура -->
+                <div class="products-section" id="cat-valves"><h2 class="section-title">Запорная арматура</h2><div class="catalog-grid">
+                    <a href="product.html?id=bugattiball" class="product-card"><div class="product-card__image">🔩</div><div class="product-card__brand">Bugatti</div><h3 class="product-card__title">Кран шаровой 1" ВР/ВР</h3><p class="product-card__desc">Полнопроходной, латунный. DN25.</p><div class="product-card__footer"><span class="product-card__price">420 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('bugattiball');">В корзину</button></div></a>
+                    <a href="product.html?id=valteccheck" class="product-card"><div class="product-card__image">⚙️</div><div class="product-card__brand">Valtec</div><h3 class="product-card__title">Клапан обратный пружинный 1/2"</h3><p class="product-card__desc">Латунный. Для водоснабжения.</p><div class="product-card__footer"><span class="product-card__price">180 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('valteccheck');">В корзину</button></div></a>
+                    <a href="product.html?id=danfossbalancing" class="product-card"><div class="product-card__image">🔧</div><div class="product-card__brand">Danfoss</div><h3 class="product-card__title">Вентиль балансовочный MSV-BD 2"</h3><p class="product-card__desc">Для систем отопления. Латунь.</p><div class="product-card__footer"><span class="product-card__price">2 800 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('danfossbalancing');">В корзину</button></div></a>
+                    <a href="product.html?id=genebregate" class="product-card"><div class="product-card__image">🪛</div><div class="product-card__brand">Genebre</div><h3 class="product-card__title">Задвижка клиновая 1" PN16</h3><p class="product-card__desc">Чугунная, фланцевая.</p><div class="product-card__footer"><span class="product-card__price">1 650 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('genebregate');">В корзину</button></div></a>
+                </div></div>
+
+                <!-- Измерительные приборы -->
+                <div class="products-section" id="cat-devices"><h2 class="section-title">Измерительные приборы</h2><div class="catalog-grid">
+                    <a href="product.html?id=wattsmanometer" class="product-card"><div class="product-card__image">📊</div><div class="product-card__brand">Watts</div><h3 class="product-card__title">Манометр 0–6 бар 1/2"</h3><p class="product-card__desc">Для систем отопления. Ø63 мм.</p><div class="product-card__footer"><span class="product-card__price">380 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('wattsmanometer');">В корзину</button></div></a>
+                    <a href="product.html?id=danfossthermogauge" class="product-card"><div class="product-card__image">🌡️</div><div class="product-card__brand">Danfoss</div><h3 class="product-card__title">Термометр биметаллический 0–120°C</h3><p class="product-card__desc">Осевой, 1/2". Ø50 мм.</p><div class="product-card__footer"><span class="product-card__price">520 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('danfossthermogauge');">В корзину</button></div></a>
+                    <a href="product.html?id=valteccounter" class="product-card"><div class="product-card__image">💧</div><div class="product-card__brand">Valtec</div><h3 class="product-card__title">Счётчик воды ВКМ-G 15</h3><p class="product-card__desc">Крыльчатый, для холодной воды.</p><div class="product-card__footer"><span class="product-card__price">890 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('valteccounter');">В корзину</button></div></a>
+                    <a href="product.html?id=teplocomheat" class="product-card"><div class="product-card__image">📈</div><div class="product-card__brand">Теплоком</div><h3 class="product-card__title">Теплосчётчик СТ-Э-01</h3><p class="product-card__desc">Квартирный, ультразвуковой.</p><div class="product-card__footer"><span class="product-card__price">8 500 ₽</span><button class="btn btn--cart btn--sm" onclick="event.preventDefault(); event.stopPropagation(); addToCart('teplocomheat');">В корзину</button></div></a>
+                </div></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container"><p>&copy; 2026 ООО «Сантехника и Вентиляция». Все права защищены.</p><p class="footer__address">г. Мурманск, пр-кт. Кольский, дом 174, к. 1</p></div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+</html>

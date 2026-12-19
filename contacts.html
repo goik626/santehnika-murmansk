@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты | Сантехника и Вентиляция</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="container top-bar__inner">
+            <div class="top-bar__location">
+                <svg class="top-bar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span class="top-bar__address">г. Мурманск, пр-кт. Кольский, дом 174, к. 1</span>
+            </div>
+            <div class="top-bar__right">
+                <div class="top-bar__schedule">
+                    <svg class="top-bar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <div class="top-bar__hours">
+                        <span>Пн-Пт: 9:00–18:00</span><span class="top-bar__sep">|</span>
+                        <span>Сб: 10:00–17:00</span><span class="top-bar__sep">|</span>
+                        <span class="top-bar__day-off">Вс: выходной</span>
+                    </div>
+                </div>
+                 <form class="top-bar__search" id="searchForm">
+                  <input type="text" class="top-bar__search-input" placeholder="Введите артикул (напр. RH-1620)...">
+                  <button type="submit" class="top-bar__search-btn">🔍</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container header__inner">
+            <div class="header__left">
+                <a href="index.html" class="logo">
+                    <div class="logo__text">
+                        <span class="logo__part logo__blue">САН</span><span class="logo__part logo__red">Т</span><span class="logo__part logo__white">ехника</span><br>
+                        <span class="logo__part logo__red">и</span><span class="logo__part logo__white">ВЕН</span><span class="logo__part logo__red">Т</span><span class="logo__part logo__yellow">ИЛЯЦИЯ</span>
+                    </div>
+                </a>
+                <div class="catalog">
+                    <button class="catalog__btn" id="catalogBtn" type="button">
+                        <span class="catalog__icon">☰</span> Каталог товаров <span class="catalog__arrow">▼</span>
+                    </button>
+                    <div class="catalog__dropdown" id="catalogDropdown">
+                        <a href="catalog.html" class="catalog__item">📦 Все категории</a>
+                        <a href="catalog.html?category=pipes" class="catalog__item">🔩 Трубы и фитинги</a>
+                        <a href="catalog.html?category=radiators" class="catalog__item">🔥 Арматура для радиаторов</a>
+                        <a href="catalog.html?category=pumps" class="catalog__item">⚙️ Насосное оборудование</a>
+                        <a href="catalog.html?category=ventilation" class="catalog__item">💨 Вентиляция и климат</a>
+                        <a href="catalog.html?category=boilers" class="catalog__item">🔥 Котлы и котельные</a>
+                        <a href="catalog.html?category=towel" class="catalog__item">🚿 Полотенцесушители</a>
+                        <a href="catalog.html?category=valves" class="catalog__item">🔧 Запорная арматура</a>
+                        <a href="catalog.html?category=devices" class="catalog__item">📊 Измерительные приборы</a>
+                    </div>
+                </div>
+            </div>
+            <nav class="header__nav">
+                <a href="index.html" class="nav__link">Главная</a>
+                <a href="catalog.html" class="nav__link">Каталог</a>
+                <a href="#" class="nav__link">Бренды</a>
+                <a href="delivery.html" class="nav__link">Доставка</a>
+                <a href="contacts.html" class="nav__link active">Контакты</a>
+            </nav>
+            <div class="header__right">
+                <div class="contacts">
+                    <a href="tel:+78152520074" class="contacts__phone">+7 (8152) 52-00-74</a>
+                    <span class="contacts__sep">|</span>
+                    <a href="tel:+79217348065" class="contacts__phone contacts__phone--mobile">+7 (921) 734-80-65</a>
+                </div>
+                <div class="actions">
+                    <a href="favorites.html" class="btn btn--outline" id="favBtn">♡ Избранное <span class="cart__count" id="favCount" style="display:none;">0</span></a>
+                    <button class="btn btn--cart" id="cartBtn">🛒 Корзина <span class="cart__count" id="cartCount">0</span></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main contacts-page">
+        <div class="container">
+            <h1 class="main__title">Контакты</h1>
+            <p class="main__subtitle">Свяжитесь с нами удобным способом</p>
+            
+            <div class="contacts-grid">
+                <div class="contacts-block">
+                    <div class="contacts-block__icon">📞</div>
+                    <h2 class="contacts-block__title">Телефоны</h2>
+                    <div class="contacts-block__phones">
+                        <a href="tel:+78152520074" class="contacts-block__phone">
+                            <span class="phone-label">Основной:</span>
+                            <span class="phone-number">+7 (8152) 52-00-74</span>
+                        </a>
+                        <a href="tel:+79217348065" class="contacts-block__phone">
+                            <span class="phone-label">Мобильный:</span>
+                            <span class="phone-number">+7 (921) 734-80-65</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contacts-block">
+                    <div class="contacts-block__icon">📍</div>
+                    <h2 class="contacts-block__title">Адрес</h2>
+                    <p class="contacts-block__text">г. Мурманск<br>пр-кт. Кольский, дом 174, к. 1</p>
+                </div>
+
+                <div class="contacts-block">
+                    <div class="contacts-block__icon">🕐</div>
+                    <h2 class="contacts-block__title">Режим работы</h2>
+                    <div class="contacts-block__schedule">
+                        <div class="schedule-row"><span>Пн-Пт:</span><span>9:00–18:00</span></div>
+                        <div class="schedule-row"><span>Сб:</span><span>10:00–17:00</span></div>
+                        <div class="schedule-row schedule-row--weekend"><span>Вс:</span><span>выходной</span></div>
+                    </div>
+                </div>
+
+                <div class="contacts-block">
+                    <div class="contacts-block__icon">✉️</div>
+                    <h2 class="contacts-block__title">Email</h2>
+                    <a href="mailto:info@santehnika51.ru" class="contacts-block__email">info@santehnika51.ru</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 ООО «Сантехника и Вентиляция». Все права защищены.</p>
+            <p class="footer__address">г. Мурманск, пр-кт. Кольский, дом 174, к. 1</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
