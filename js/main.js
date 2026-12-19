@@ -446,7 +446,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const btnGhost = 'width:100%;margin-top:8px;padding:11px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#334155;font-size:14px;cursor:pointer;font-family:inherit;';
 
         const DELIVERY_LABELS = { pickup: 'Самовывоз из Мурманска', city: 'Доставка по Мурманску', russia: 'Доставка по России ТК' };
-        const PAYMENT_LABELS = { cash: 'Наличные / карта при получении', transfer: 'Безналичный перевод', invoice: 'Оплата по счёту с НДС' };
+        const PAYMENT_LABELS = { cash: 'Наличные / карта при получении', transfer: 'Безналичный перевод', invoice: 'Оплата по счёту (без НДС)' };
 
         // Черновик данных (чтобы кнопка «Назад» не теряла введённое)
         const draft = { name: '', phone: '', email: '', comment: '', delivery: 'pickup', address: '', city: '', transport: 'СДЭК', payment: 'cash' };
@@ -457,6 +457,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <h2 style="margin:0;font-size:20px;color:#0f172a;">📋 Оформление заказа</h2>
                     <button type="button" class="ordClose" style="border:none;background:none;font-size:20px;cursor:pointer;color:#64748b;">✕</button>
                 </div>
+                <div style="margin-top:14px;padding:12px 14px;background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;border-radius:8px;font-size:13px;font-weight:500;line-height:1.4;text-align:center;">⚠️ Внимание: сайт работает в тестовом режиме, онлайн-заказы временно не обрабатываются. Пожалуйста, уточняйте наличие товаров по телефону <a href="tel:+78152520074" style="color:#92400E;font-weight:700;text-decoration:underline;">+7 (8152) 52-00-74</a></div>
                 <label style="${lbl}">Имя *</label>
                 <input type="text" id="ordName" value="${draft.name.replace(/"/g, '&quot;')}" placeholder="Иванов Иван Иванович" style="${inp}">
                 <label style="${lbl}">Телефон *</label>
@@ -485,7 +486,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <label style="${lbl}">Способ оплаты</label>
                 <label style="${rad}"><input type="radio" name="ordPayment" value="cash" ${draft.payment === 'cash' ? 'checked' : ''}> 💳 Наличные / карта при получении</label>
                 <label style="${rad}"><input type="radio" name="ordPayment" value="transfer" ${draft.payment === 'transfer' ? 'checked' : ''}> 🏦 Безналичный перевод</label>
-                <label style="${rad}"><input type="radio" name="ordPayment" value="invoice" ${draft.payment === 'invoice' ? 'checked' : ''}> 📄 Оплата по счёту с НДС</label>
+                <label style="${rad}"><input type="radio" name="ordPayment" value="invoice" ${draft.payment === 'invoice' ? 'checked' : ''}> 📄 Оплата по счёту (без НДС)</label>
 
                 <label style="${lbl}">Комментарий к заказу (необязательно)</label>
                 <textarea id="ordComment" rows="2" placeholder="Например: позвонить за час до доставки" style="${inp}resize:vertical;">${draft.comment || ''}</textarea>
