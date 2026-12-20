@@ -498,6 +498,9 @@ html, body { overflow-x: hidden; }
 .chip.active .chip__count { background: rgba(255, 255, 255, 0.25); color: #fff; }
 .chip__count { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--color-bg); color: var(--color-text-light); font-size: 11px; font-weight: 700; }
 
+.catalog-subchips { display: none; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.catalog-subchips .chip { padding: 5px 12px; font-size: 12px; }
+
 .catalog-info { font-size: 14px; color: var(--color-text-light); }
 .catalog-info b { color: var(--color-dark); }
 
@@ -517,6 +520,11 @@ html, body { overflow-x: hidden; }
 }
 
 @media (max-width: 360px) {
+    /* Фикс переполнения меню каталога на очень узких экранах:
+       кнопка каталога занимает отдельную строку, дропдаун не шире вьюпорта */
+    .catalog { flex: 1 0 100%; }
+    .catalog__dropdown { max-width: calc(100vw - 24px); overflow-x: hidden; }
+    .catalog__item { overflow-wrap: anywhere; }
     .catalog-chips { gap: 5px; }
     .chip { padding: 5px 10px; font-size: 11px; }
 }
