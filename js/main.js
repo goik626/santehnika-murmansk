@@ -669,4 +669,18 @@ document.addEventListener('DOMContentLoaded', function() {
         banner.querySelector('.cookie-banner__more').addEventListener('click', showCookieModal);
         banner.querySelector('.cookie-banner__ok').addEventListener('click', acceptCookies);
     })();
+
+    // Fallback для страниц без catalog.js (brands.html и т.п.): в выпадающем меню
+    // категорий inline-onclick вызывает filterCategory/showAllCategories — эти хуки
+    // определяет catalog.js, который на данных страницах не подключён. Здесь они
+    // реализованы как переход в каталог с нужным фильтром. На catalog.html
+    // catalog.js (ниже в порядке загрузки) перезаписывает их на локальные версии.
+    if (typeof window.filterCategory !== 'function') {
+        window.filterCategory = slug => {
+            window.location.href = 'catalog.html?category=' + encodeURIComponent(slug || 'all');
+        };
+    }
+    if (typeof window.showAllCategories !== 'function') {
+        window.showAllCategories = () => { window.location.href = 'catalog.html'; };
+    }
 });
