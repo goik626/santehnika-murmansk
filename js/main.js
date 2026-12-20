@@ -43,6 +43,53 @@ document.addEventListener('DOMContentLoaded', function() {
     // Итоговая база: внешний датасет (3613 товаров) — основа, legacy-товары добавляются сверху (id не конфликтуют).
     const productsDB = Object.assign({}, window.PRODUCTS_DB || {}, LEGACY_PRODUCTS);
 
+    // ==================== РЕАЛЬНЫЕ ФОТО ТОВАРОВ (images/products/) ====================
+    // Подбирает фото по ключевым словам в названии товара. Порядок проверок важен:
+    // сначала самые специфичные признаки, общие — в конце. Возвращает '' если
+    // совпадений нет — тогда вызывающий код откатывается на эмодзи из p.img.
+    window.getProductImage = function (p) {
+        if (!p) return '';
+        const s = String(p.title || '').toLowerCase();
+        const f = name => 'images/products/' + name + '.jpg';
+        if (/полотенцесушител/.test(s)) return f('towel-rail');
+        if (/тепл[ыё] пол|нагревательный мат|греющ|терморегул/.test(s)) return f('warm-floor');
+        if (/вентилятор/.test(s)) return f('vent-fan');
+        if (/вентиляц|воздуховод|рекуператор|вентканал|дефлеклятор|зонт|гофра/.test(s)) return f('vent-duct');
+        if (/бойлер|водонагревател|водонаг|накопительн/.test(s)) return f('boiler');
+        if (/насос|циркуляцион|помпа/.test(s)) return f('pump');
+        if (/счетчик|счётчик|манометр|термометр|расходомер|прибор учит|прибор учет/.test(s)) return f('meter');
+        if (/биметал/.test(s)) return f('radiator-bimetal');
+        if (/радиатор|батарея/.test(s)) return f('radiator-steel');
+        if (/унитаз|инсталл|писуар|биде/.test(s)) return /подвесн|инсталл|скрыт|кнопка смыв|кнопка слив|сливной/.test(s) ? f('toilet-wall') : f('toilet');
+        if (/смесител|миксер|узел.*подключен/.test(s)) return f('faucet');
+        if (/шланг|подводк|рукав/.test(s)) return f('hose');
+        if (/уголок|угольник|фитинг|муфт|тройник|отвод|переход|американк|ниппел|штуцер|вставк|крестовин|колен|заглушк|комплект подключен/.test(s)) return f('fitting');
+        if (/душев|кабин|поддон|перегородк|шторк/.test(s)) return f('shower');
+        if (/мойка|раковин|умывальник/.test(s)) return f('sink');
+        if (/сифон|гидрозатвор|трап|перелив/.test(s)) return f('siphon');
+        if (/кран|задвижк|клапан|вентил|золотник|термоголовк|предохранит/.test(s)) return f('valve');
+        if (/фильтр|очистк|обратн/.test(s)) return f('filter');
+        if (/розетк|выключател|автомат/.test(s)) return f('electric');
+        if (/герметик|силикон|анаэроб|пакля|серн/.test(s)) return f('sealant');
+        if (/ключ|пассатиж|инструмент|экстрактор/.test(s)) return f('tool');
+        if (/хомут|кронштейн|саморез|дюбель|стяжк|клипс|кольцо/.test(s)) return f('fastener');
+        if (/труб|пвх|пнд|канализа/.test(s)) {
+            if (/пвх|канализа|слив/.test(s)) return f('pipe-sewer');
+            if (/pex|пек|сшит|раутитан|rausan|geberit/.test(s)) return f('pipe-pex');
+            return f('pipe-ppr');
+        }
+        if (/ванн/.test(s)) return /сталь|чугун|чуг/.test(s) ? f('bath-steel') : f('bath-acrylic');
+        return '';
+    };
+
+    // HTML изображения товара: реальный <img> при наличии фото, иначе эмодзи из p.img.
+    function productImageHtml(p) {
+        const src = window.getProductImage ? window.getProductImage(p) : '';
+        if (!src) return p.img || '';
+        const alt = String(p.title || '').replace(/"/g, '&quot;');
+        return `<img src="${src}" alt="${alt}" loading="lazy">`;
+    }
+
     // ==================== LOCALSTORAGE & TOOLS ====================
     const CART_KEY = 'santehnika_cart';
     const FAV_KEY = 'santehnika_fav';
@@ -272,7 +319,7 @@ document.addEventListener('DOMContentLoaded', function() {
             total += sum;
             count += item.qty;
             html += `<tr>
-                <td><div class="cart-item"><div class="cart-item__img">${p.img}</div><div><div class="cart-item__title">${p.title}</div><div class="cart-item__sku">${p.sku}</div></div></div></td>
+                <td><div class="cart-item"><div class="cart-item__img">${productImageHtml(p)}</div><div><div class="cart-item__title">${p.title}</div><div class="cart-item__sku">${p.sku}</div></div></div></td>
                 <td>${p.price.toLocaleString('ru')} ₽</td>
                 <td><div class="qty-control"><button onclick="changeCartQty('${item.id}', -1)">−</button><span>${item.qty}</span><button onclick="changeCartQty('${item.id}', 1)">+</button></div></td>
                 <td><strong>${sum.toLocaleString('ru')} ₽</strong></td>
@@ -300,7 +347,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const p = productsDB[id];
             if (!p) return;
             html += `<div class="fav-card">
-                <div class="fav-card__img">${p.img}</div>
+                <div class="fav-card__img">${productImageHtml(p)}</div>
                 <div class="fav-card__brand">${p.brand}</div>
                 <h3 class="fav-card__title">${p.title}</h3>
                 <div class="fav-card__price">${p.price.toLocaleString('ru')} ₽ ${p.unit}</div>
@@ -332,7 +379,7 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('breadcrumbCategory').textContent = p.brand;
         document.getElementById('breadcrumbCategory').href = `catalog.html`;
         document.getElementById('breadcrumbProduct').textContent = p.title;
-        document.getElementById('productImage').textContent = p.img;
+        document.getElementById('productImage').innerHTML = productImageHtml(p) || '📦';
         document.getElementById('productBrand').textContent = p.brand;
         document.getElementById('productTitle').textContent = p.title;
         document.getElementById('productSku').textContent = p.sku;

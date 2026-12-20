@@ -187,8 +187,10 @@
         var badge = stock > 0
             ? '<span class="stock-badge stock-badge--in">В наличии: ' + stock + (p.unit ? ' ' + esc(p.unit) : '') + '</span>'
             : '<span class="stock-badge stock-badge--out">Под заказ</span>';
+        var imgSrc = window.getProductImage ? window.getProductImage(p) : '';
+        var imgHtml = imgSrc ? '<img src="' + imgSrc + '" alt="' + esc(p.title).replace(/"/g, '&quot;') + '" loading="lazy">' : esc(p.img || '📦');
         return '<a class="product-card" data-key="' + esc(key) + '" href="product.html?id=' + encodeURIComponent(key) + '">'
-            + '<div class="product-card__image">' + esc(p.img || '📦') + '</div>'
+            + '<div class="product-card__image">' + imgHtml + '</div>'
             + '<div class="product-card__brand">' + (brand ? esc(brand) : 'Сантехника и вентиляция') + '</div>'
             + '<h3 class="product-card__title">' + esc(p.title) + '</h3>'
             + '<p class="product-card__desc">' + meta.join(' • ') + '</p>'
