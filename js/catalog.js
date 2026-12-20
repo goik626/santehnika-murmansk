@@ -1,0 +1,271 @@
+/* catalog.js — каталог, рендеримый из window.PRODUCTS_DB (js/products.js).
+   Не редактировать products.js вручную: он генерируется build_products*.ps1. */
+(function () {
+    'use strict';
+
+    var DB = window.PRODUCTS_DB || {};
+    var FAV_KEY = 'santehnika_fav';
+    var PAGE_SIZE = 48;
+
+    // Упорядоченная таблица «основание слова → категория» (первое совпадение побеждает).
+    // Синхронизировано с классификатором; fallback — 'misc'.
+    var CAT_ORDER = [
+        ['boilers', 'Котлы и водонагреватели', '🔥', ['котл', 'водонагреват', 'бойлер']],
+        ['pumps', 'Насосное оборудование', '⚙️', ['насос', 'станци', 'циркуляц']],
+        ['ventilation', 'Вентиляция и климат', '💨', ['вентил', 'канал', 'решет', 'решётк', 'диффузор', 'воздуховод', 'заслонк']],
+        ['towel', 'Полотенцесушители', '🚿', ['полотенцесуш']],
+        ['bathroom', 'Сантехника для ванной', '🛁', ['унитаз', 'биде', 'смыв', 'инсталляц', 'смесител', 'душ', 'раковин', 'умывальник', 'сифон', 'трап', 'шланг', 'водорозетк', 'держател', 'крючок', 'крышк', 'сидени', 'дверц', 'гигиен', 'лейк', 'ванн', 'излив']],
+        ['electric', 'Электрика и освещение', '💡', ['розетк', 'выключател', 'светильник', 'ламп', 'кабел', 'wago', 'этюд', 'скоб', 'удлинител', 'клемм', 'подрозетник', 'автомат', 'нагревател', 'провод', 'штекер', 'отражател']],
+        ['valves', 'Запорная арматура', '🔧', ['клапан', 'задвиж', 'обратн', 'манометр', 'предохранител', 'счетчик', 'кран', 'картридж', 'фильтр', 'редуктор']],
+        ['radiators', 'Отопление и радиаторы', '♨️', ['радиатор', 'секци', 'батаре', 'регистр', 'конвектор', 'термостат', 'термоголовк', 'коллектор']],
+        ['fasteners', 'Крепёж и метизы', '🔩', ['дюбель', 'саморез', 'шуруп', 'гвозд', 'болт', 'гайк', 'шайб', 'заклепк', 'стяжк', 'прокладк', 'кольц', 'шпильк']],
+        ['pipes', 'Трубы и фитинги', '🧵', ['труб', 'фитинг', 'муфт', 'тройник', 'отвод', 'переход', 'заглуш', 'крестовин', 'ниппель', 'штуцер', 'обвод', 'бурт', 'гильз', 'адаптер', 'вставк', 'седло', 'колпачк', 'пресс', 'угол', 'соединител', 'хомут', 'сгон', 'ответв', 'манжет', 'фланец', 'патруб', 'колен', 'эксцентрик', 'megapress']],
+        ['tools', 'Инструмент', '🛠️', ['ключ', 'сварочн', 'паяльник', 'тиски', 'сверл', 'бур', 'абразив']],
+        ['misc', 'Прочее', '📦', []]
+    ];
+    var SLUG_ALIAS = { devices: 'electric' };
+
+    function resolveCat(title) {
+        var words = String(title || '').toLowerCase().split(/[^a-zа-яё0-9]+/).filter(Boolean);
+        for (var i = 0; i < CAT_ORDER.length; i++) {
+            var stems = CAT_ORDER[i][3];
+            for (var j = 0; j < words.length; j++) {
+                for (var k = 0; k < stems.length; k++) {
+                    if (words[j].indexOf(stems[k]) === 0) return CAT_ORDER[i][0];
+                }
+            }
+        }
+        return 'misc';
+    }
+
+    function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+
+    function plural(n, one, few, many) {
+        var m10 = n % 10, m100 = n % 100;
+        if (m10 === 1 && m100 !== 11) return one;
+        if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+        return many;
+    }
+
+    function stockNum(p) { var n = parseInt(p && p.stock, 10); return isNaN(n) ? 0 : n; }
+    function fmtPrice(n) { return Number(n || 0).toLocaleString('ru') + ' ₽'; }
+    function getFavList() { try { return JSON.parse(localStorage.getItem(FAV_KEY)) || []; } catch (e) { return []; } }
+
+    // Единый обогащённый список: ключ, товар, категория
+    var ALL = Object.keys(DB).map(function (key) {
+        return { key: key, p: DB[key], cat: resolveCat(DB[key].title) };
+    });
+
+    var state = { cat: 'all', search: '', sort: 'default', stockOnly: false, shown: PAGE_SIZE };
+    var grid = null, chipsEl = null, infoEl = null, moreWrap = null, searchInput = null;
+
+    function readUrl() {
+        try {
+            var params = new URLSearchParams(window.location.search);
+            var cat = params.get('category');
+            if (cat) {
+                cat = SLUG_ALIAS[cat] || cat;
+                if (CAT_ORDER.some(function (c) { return c[0] === cat; })) state.cat = cat;
+            }
+            state.search = (params.get('search') || '').trim();
+        } catch (e) { /* старый браузер — просто без URL-параметров */ }
+    }
+
+    function getFiltered() {
+        var q = state.search.toLowerCase();
+        var list = ALL.filter(function (it) {
+            if (state.cat !== 'all' && it.cat !== state.cat) return false;
+            if (state.stockOnly && stockNum(it.p) <= 0) return false;
+            if (q) {
+                var hay = (it.p.title + ' ' + (it.p.brand || '') + ' ' + (it.p.sku || '')).toLowerCase();
+                if (hay.indexOf(q) === -1) return false;
+            }
+            return true;
+        });
+        var s = state.sort;
+        if (s === 'price-asc') list.sort(function (a, b) { return (a.p.price || 0) - (b.p.price || 0); });
+        else if (s === 'price-desc') list.sort(function (a, b) { return (b.p.price || 0) - (a.p.price || 0); });
+        else if (s === 'name') list.sort(function (a, b) { return String(a.p.title).localeCompare(String(b.p.title), 'ru'); });
+        else if (s === 'stock') list.sort(function (a, b) { return stockNum(b.p) - stockNum(a.p); });
+        return list;
+    }
+
+    function catTitle(slug) {
+        if (slug === 'all') return 'Все товары';
+        for (var i = 0; i < CAT_ORDER.length; i++) if (CAT_ORDER[i][0] === slug) return CAT_ORDER[i][1];
+        return slug;
+    }
+
+    function cardHtml(it) {
+        var p = it.p, key = it.key;
+        var stock = stockNum(p);
+        var brand = String(p.brand || '').trim();
+        var meta = [];
+        if (brand) meta.push(esc(brand));
+        if (p.sku) meta.push('Арт. ' + esc(p.sku));
+        if (p.unit) meta.push(esc(p.unit));
+        var isFav = getFavList().indexOf(key) !== -1;
+        var badge = stock > 0
+            ? '<span class="stock-badge stock-badge--in">В наличии</span>'
+            : '<span class="stock-badge stock-badge--out">Под заказ</span>';
+        return '<a class="product-card" data-key="' + esc(key) + '" href="product.html?id=' + encodeURIComponent(key) + '">'
+            + '<div class="product-card__image">' + esc(p.img || '📦') + '</div>'
+            + '<div class="product-card__brand">' + (brand ? esc(brand) : 'Сантехника и вентиляция') + '</div>'
+            + '<h3 class="product-card__title">' + esc(p.title) + '</h3>'
+            + '<p class="product-card__desc">' + meta.join(' • ') + '</p>'
+            + '<div class="product-card__footer">'
+            + '<span class="product-card__price">' + fmtPrice(p.price) + '</span>'
+            + badge
+            + '<button class="btn btn--cart btn--sm" type="button">В корзину</button>'
+            + '</div>'
+            + '<button class="fav-heart-btn' + (isFav ? ' active' : '') + '" type="button" data-id="' + esc(key) + '" title="' + (isFav ? 'Убрать из избранного' : 'В избранное') + '">' + (isFav ? '♥' : '♡') + '</button>'
+            + '</a>';
+    }
+
+    function renderChips() {
+        var counts = {};
+        ALL.forEach(function (it) { counts[it.cat] = (counts[it.cat] || 0) + 1; });
+        var html = '<button class="chip' + (state.cat === 'all' ? ' active' : '') + '" type="button" data-cat="all">🗂️ Все товары <span class="chip__count">' + ALL.length + '</span></button>';
+        CAT_ORDER.forEach(function (c) {
+            var n = counts[c[0]] || 0;
+            if (!n) return;
+            html += '<button class="chip' + (state.cat === c[0] ? ' active' : '') + '" type="button" data-cat="' + c[0] + '">' + c[2] + ' ' + esc(c[1]) + ' <span class="chip__count">' + n + '</span></button>';
+        });
+        chipsEl.innerHTML = html;
+    }
+
+    function renderGrid() {
+        var list = getFiltered();
+        var slice = list.slice(0, state.shown);
+        grid.innerHTML = slice.map(cardHtml).join('');
+
+        var n = list.length;
+        var searchNote = state.search ? ' по запросу «' + esc(state.search) + '»' : '';
+        var catNote = state.cat !== 'all' ? ' в разделе «' + esc(catTitle(state.cat)) + '»' : '';
+        infoEl.innerHTML = 'Найдено: <b>' + n + '</b> ' + plural(n, 'товар', 'товара', 'товаров') + searchNote + catNote;
+
+        var rest = n - slice.length;
+        if (rest > 0) {
+            moreWrap.innerHTML = '<button class="btn btn--more" type="button">Показать ещё (осталось ' + rest + ')</button>';
+            moreWrap.style.display = '';
+        } else {
+            moreWrap.innerHTML = '';
+            moreWrap.style.display = 'none';
+        }
+
+        var subtitle = document.getElementById('pageSubtitle');
+        if (subtitle) subtitle.textContent = 'Найдено ' + n + ' ' + plural(n, 'товар', 'товара', 'товаров') + (state.cat !== 'all' ? ' — ' + catTitle(state.cat) : '');
+
+        var empty = document.getElementById('catalogEmpty');
+        if (empty) empty.style.display = n === 0 ? '' : 'none';
+    }
+
+    function setCategory(cat) {
+        cat = SLUG_ALIAS[cat] || cat;
+        if (cat !== 'all' && !CAT_ORDER.some(function (c) { return c[0] === cat; })) cat = 'all';
+        state.cat = cat;
+        state.shown = PAGE_SIZE;
+        renderChips();
+        renderGrid();
+        if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Публичный API: навигационное меню вызывает filterCategory('<slug>')
+    window.filterCategory = setCategory;
+    window.showAllCategories = function () { setCategory('all'); };
+    window.catalogSearch = function (input) {
+        state.search = String(input == null ? '' : input).trim();
+        state.shown = PAGE_SIZE;
+        renderGrid();
+    };
+
+    function init() {
+        grid = document.getElementById('catalogGrid');
+        if (!grid) return; // скрипт подключён не на странице каталога — ничего не делаем
+        chipsEl = document.getElementById('catalogChips');
+        infoEl = document.getElementById('catalogInfo');
+        moreWrap = document.getElementById('catalogMore');
+        searchInput = document.getElementById('catalogSearch');
+        var sortSel = document.getElementById('catalogSort');
+        var stockCb = document.getElementById('catalogStockOnly');
+
+        readUrl();
+        if (searchInput) searchInput.value = state.search;
+        if (sortSel) sortSel.value = state.sort;
+
+        renderChips();
+        renderGrid();
+
+        // Чипы категорий (делегирование)
+        chipsEl.addEventListener('click', function (e) {
+            var chip = e.target.closest('.chip');
+            if (chip) setCategory(chip.getAttribute('data-cat'));
+        });
+
+        // Живой поиск с задержкой
+        if (searchInput) {
+            var t = null;
+            searchInput.addEventListener('input', function () {
+                clearTimeout(t);
+                t = setTimeout(function () { window.catalogSearch(searchInput.value); }, 250);
+            });
+        }
+
+        // Сортировка
+        if (sortSel) {
+            sortSel.addEventListener('change', function () {
+                state.sort = sortSel.value;
+                state.shown = PAGE_SIZE;
+                renderGrid();
+            });
+        }
+
+        // Только в наличии
+        if (stockCb) {
+            stockCb.addEventListener('change', function () {
+                state.stockOnly = stockCb.checked;
+                state.shown = PAGE_SIZE;
+                renderGrid();
+            });
+        }
+
+        // «Показать ещё»
+        if (moreWrap) {
+            moreWrap.addEventListener('click', function (e) {
+                if (!e.target.closest('.btn--more')) return;
+                var y = window.pageYOffset;
+                state.shown += PAGE_SIZE;
+                renderGrid();
+                window.scrollTo(0, y);
+            });
+        }
+
+        // Клик по карточке: сердечко / «В корзину» (делегирование)
+        grid.addEventListener('click', function (e) {
+            var heart = e.target.closest('.fav-heart-btn');
+            if (heart) {
+                e.preventDefault();
+                e.stopPropagation();
+                if (window.toggleFav) window.toggleFav(heart.getAttribute('data-id'));
+                return;
+            }
+            var cartBtn = e.target.closest('.btn--cart');
+            if (cartBtn) {
+                e.preventDefault();
+                e.stopPropagation();
+                var card = cartBtn.closest('.product-card');
+                if (card && window.addToCart) window.addToCart(card.getAttribute('data-key'), 1);
+            }
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бренды | Сантехника и Вентиляция</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="dev-banner">⚠️ Сайт находится в разработке и наполняется товарами. Оформление заказов через сайт временно недоступно — для уточнения наличия и заказа звоните по тел. <a href="tel:+78152520074">+7 (8152) 52-00-74</a> или ждём вас в магазине: г. Мурманск, пр-кт Кольский, д. 174, к. 1.</div>
+    <div class="top-bar">
+        <div class="container top-bar__inner">
+            <div class="top-bar__location">
+                <svg class="top-bar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span class="top-bar__address">г. Мурманск, пр-кт. Кольский, дом 174, к. 1</span>
+            </div>
+            <div class="top-bar__right">
+                <div class="top-bar__schedule">
+                    <svg class="top-bar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <div class="top-bar__hours"><span>Пн-Пт: 9:00–18:00</span><span class="top-bar__sep">|</span><span>Сб: 10:00–17:00</span><span class="top-bar__sep">|</span><span class="top-bar__day-off">Вс: выходной</span></div>
+                </div>
+                 <form class="top-bar__search" id="searchForm">
+                 <input type="text" class="top-bar__search-input" placeholder="Введите артикул (напр. RH-1620)...">
+                 <button type="submit" class="top-bar__search-btn">🔍</button>
+                 </form>
+            </div>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container header__inner">
+            <div class="header__left">
+                <a href="index.html" class="logo">
+                    <div class="logo__text"><span class="logo__part logo__blue">САН</span><span class="logo__part logo__red">Т</span><span class="logo__part logo__white">ехника</span><br><span class="logo__part logo__red">и</span><span class="logo__part logo__white">ВЕН</span><span class="logo__part logo__red">Т</span><span class="logo__part logo__yellow">ИЛЯЦИЯ</span></div>
+                </a>
+                <div class="catalog">
+                    <button class="catalog__btn" id="catalogBtn" type="button"><span class="catalog__icon"></span> Каталог товаров <span class="catalog__arrow">▼</span></button>
+                    <div class="catalog__dropdown" id="catalogDropdown">
+                        <a href="catalog.html" class="catalog__item" onclick="showAllCategories(); return false;"> Все категории</a>
+                        <a href="catalog.html?category=pipes" class="catalog__item" onclick="filterCategory('pipes'); return false;">🔩 Трубы и фитинги</a>
+                        <a href="catalog.html?category=radiators" class="catalog__item" onclick="filterCategory('radiators'); return false;"> Арматура для радиаторов</a>
+                        <a href="catalog.html?category=pumps" class="catalog__item" onclick="filterCategory('pumps'); return false;">⚙️ Насосное оборудование</a>
+                        <a href="catalog.html?category=ventilation" class="catalog__item" onclick="filterCategory('ventilation'); return false;">💨 Вентиляция и климат</a>
+                        <a href="catalog.html?category=boilers" class="catalog__item" onclick="filterCategory('boilers'); return false;">🔥 Котлы и котельные</a>
+                        <a href="catalog.html?category=towel" class="catalog__item" onclick="filterCategory('towel'); return false;">🚿 Полотенцесушители</a>
+                        <a href="catalog.html?category=valves" class="catalog__item" onclick="filterCategory('valves'); return false;">🔧 Запорная арматура</a>
+                        <a href="catalog.html?category=devices" class="catalog__item" onclick="filterCategory('devices'); return false;">📊 Измерительные приборы</a>
+                    </div>
+                </div>
+            </div>
+            <nav class="header__nav">
+                <a href="index.html" class="nav__link">Главная</a>
+                <a href="catalog.html" class="nav__link">Каталог</a>
+                <a href="brands.html" class="nav__link active">Бренды</a>
+                <a href="delivery.html" class="nav__link">Доставка</a>
+                <a href="contacts.html" class="nav__link">Контакты</a>
+            </nav>
+            <div class="header__right">
+                <div class="contacts">
+                    <a href="tel:+78152520074" class="contacts__phone">+7 (8152) 52-00-74</a>
+                    <span class="contacts__sep">|</span>
+                    <a href="tel:+79217348065" class="contacts__phone contacts__phone--mobile">+7 (921) 734-80-65</a>
+                </div>
+                <div class="actions">
+                    <a href="favorites.html" class="btn btn--outline" id="favBtn">♡ Избранное <span class="cart__count" id="favCount" style="display:none;">0</span></a>
+                    <button class="btn btn--cart" id="cartBtn">🛒 Корзина <span class="cart__count" id="cartCount">0</span></button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="main brands-main">
+        <div class="container">
+            <h1 class="main__title">Бренды</h1>
+            <p class="main__subtitle">Производители, представленные в нашем каталоге. Количество товаров указано по текущему ассортименту сайта.</p>
+            <nav class="breadcrumbs"><a href="index.html">Главная</a> <span>/</span><span class="breadcrumbs__current">Бренды</span></nav>
+            <div class="catalog-controls">
+                <div class="catalog-controls__row">
+                    <input type="search" class="catalog-controls__search" id="brandsSearch" placeholder="Поиск бренда..." autocomplete="off">
+                </div>
+                <p class="catalog-info" id="brandsInfo"></p>
+            </div>
+
+            <div class="brands-grid" id="brandsGrid"></div>
+
+            <div class="empty-state" id="brandsEmpty" style="display:none;">
+                <div class="empty-state__icon">🔍</div>
+                <h2>Бренды не найдены</h2>
+                <p>Попробуйте изменить запрос.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container"><p>&copy; 2026 ИП — магазин «Сантехника и Вентиляция». Все права защищены.</p><p class="footer__address">г. Мурманск, пр-кт. Кольский, дом 174, к. 1</p></div>
+    </footer>
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+    (function () {
+        'use strict';
+
+        // Список брендов; aliases — варианты написания, которые могут встречаться в названиях товаров
+        var BRAND_DEFS = [
+            { name: 'АНИ', aliases: ['ани', 'ani'] },
+            { name: 'GROHE', aliases: ['grohe'] },
+            { name: 'STI', aliases: ['sti'] },
+            { name: 'Purmo', aliases: ['purmo'] },
+            { name: 'STOUT', aliases: ['stout'] },
+            { name: 'Bimetta', aliases: ['bimetta'] },
+            { name: 'Heaton', aliases: ['heaton'] },
+            { name: 'Bugatti', aliases: ['bugatti'] },
+            { name: 'Unipump', aliases: ['unipump'] },
+            { name: 'Thermex', aliases: ['thermex'] },
+            { name: 'Ariston', aliases: ['ariston'] },
+            { name: 'Grundfos', aliases: ['grundfos'] },
+            { name: 'Royal Thermo', aliases: ['royal thermo'] },
+            { name: 'ZOTA', aliases: ['zota'] },
+            { name: 'Ostendorf', aliases: ['ostendorf'] },
+            { name: 'AlcaPlast', aliases: ['alcaplast'] },
+            { name: 'Ledeme', aliases: ['ledeme'] },
+            { name: 'Haiba', aliases: ['haiba'] },
+            { name: 'Rossinka', aliases: ['rossinka'] },
+            { name: 'WasserKRAFT', aliases: ['wasserkraft', 'вассеркрафт', 'вассерkraft'] },
+            { name: 'Viega', aliases: ['viega'] },
+            { name: 'Henco', aliases: ['henco'] },
+            { name: 'Gebo', aliases: ['gebo'] },
+            { name: 'Legrand', aliases: ['legrand'] },
+            { name: 'Wago', aliases: ['wago'] },
+            { name: 'Valtec', aliases: ['valtec'] },
+            { name: 'Danfoss', aliases: ['danfoss'] },
+            { name: 'Wilo', aliases: ['wilo'] },
+            { name: 'Джилекс', aliases: ['джилекс'] },
+            { name: 'Синикон', aliases: ['синикон'] }
+        ];
+
+        var isWordChar = /[a-zа-яё0-9]/i;
+
+        // Проверяет, встречается ли alias в заголовке как отдельное «слово» (границы — буквы/цифры)
+        function matchesAlias(title, alias) {
+            var idx = title.indexOf(alias);
+            while (idx !== -1) {
+                var before = idx > 0 ? title.charAt(idx - 1) : '';
+                var afterIdx = idx + alias.length;
+                var after = afterIdx < title.length ? title.charAt(afterIdx) : '';
+                if ((!before || !isWordChar.test(before)) && (!after || !isWordChar.test(after))) { return true; }
+                idx = title.indexOf(alias, idx + 1);
+            }
+            return false;
+        }
+
+        // Количество товаров, подходящих под любой из алиасов (каждый товар считается один раз)
+        function countBrand(lowerTitles, aliases) {
+            var n = 0;
+            for (var i = 0; i < lowerTitles.length; i++) {
+                for (var a = 0; a < aliases.length; a++) {
+                    if (matchesAlias(lowerTitles[i], aliases[a])) { n++; break; }
+                }
+            }
+            return n;
+        }
+
+        // Количество товаров для одного алиаса (используется для выбора поискового запроса)
+        function countAlias(lowerTitles, alias) {
+            var n = 0;
+            for (var i = 0; i < lowerTitles.length; i++) {
+                if (matchesAlias(lowerTitles[i], alias)) { n++; }
+            }
+            return n;
+        }
+
+        function buildBrands() {
+            var db = window.PRODUCTS_DB || {};
+            var lowerTitles = [];
+            for (var key in db) {
+                if (Object.prototype.hasOwnProperty.call(db, key)) {
+                    var p = db[key];
+                    lowerTitles.push(String((p && p.title) || '').toLowerCase());
+                }
+            }
+
+            var brands = [];
+            BRAND_DEFS.forEach(function (def) {
+                var total = countBrand(lowerTitles, def.aliases);
+                if (!total) return;
+                var bestCount = 0, bestAlias = def.aliases[0];
+                def.aliases.forEach(function (alias) {
+                    var c = countAlias(lowerTitles, alias);
+                    if (c > bestCount) { bestCount = c; bestAlias = alias; }
+                });
+                brands.push({ name: def.name, count: total, query: bestAlias });
+            });
+            brands.sort(function (a, b) { return b.count - a.count || a.name.localeCompare(b.name, 'ru'); });
+            return brands;
+        }
+
+        var allBrands = buildBrands();
+        var grid = document.getElementById('brandsGrid');
+        var empty = document.getElementById('brandsEmpty');
+        var info = document.getElementById('brandsInfo');
+        var searchInput = document.getElementById('brandsSearch');
+
+        function render(filter) {
+            var q = String(filter || '').trim().toLowerCase();
+            var list = q ? allBrands.filter(function (b) { return b.name.toLowerCase().indexOf(q) !== -1; }) : allBrands;
+
+            grid.innerHTML = list.map(function (b) {
+                var href = 'catalog.html?search=' + encodeURIComponent(b.query);
+                return '<a class="brand-card" href="' + href + '">' +
+                    '<span class="brand-card__name">' + b.name + '</span>' +
+                    '<span class="brand-card__count">товаров: ' + b.count + '</span>' +
+                    '<span class="brand-card__hint">Смотреть в каталоге →</span>' +
+                    '</a>';
+            }).join('');
+
+            empty.style.display = list.length ? 'none' : '';
+            info.innerHTML = list.length
+                ? 'Показано <b>' + list.length + '</b> из ' + allBrands.length + ' брендов'
+                : '';
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener('input', function () { render(searchInput.value); });
+        }
+        render('');
+    })();
+    </script>
+</body>
+</html>

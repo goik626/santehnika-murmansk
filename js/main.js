@@ -1,7 +1,10 @@
 document.addEventListener('DOMContentLoaded', function() {
     
     // ==================== БАЗА ТОВАРОВ ====================
-    const productsDB = {
+    // Основной датасет (3613 товаров) подключается файлом js/products.js (window.PRODUCTS_DB).
+    // Он должен идти ПЕРЕД main.js на всех страницах.
+    // Legacy-демо товары ниже сохранены: в catalog.html карточки жёстко привязаны к этим id.
+    const LEGACY_PRODUCTS = {
         "rehaupexa": { brand: "Rehau", title: "Труба PEX-a RAUTITAN 16x2.0 мм", sku: "RH-1620-50", price: 4850, unit: "за бухту", img: "🔩" },
         "valtecfiber": { brand: "Valtec", title: "Труба PP-Fiber 20x3.4 мм", sku: "VT.FIBER.20", price: 89, unit: "за метр", img: "🔧" },
         "valtecfitting": { brand: "Valtec", title: "Фитинг переходной 20x1/2\" НР", sku: "VT.FIT.20H", price: 65, unit: "за шт", img: "⚙️" },
@@ -37,6 +40,8 @@ document.addEventListener('DOMContentLoaded', function() {
         "valteccounter": { brand: "Valtec", title: "Счётчик воды ВКМ-G 15", sku: "VT.VKM.G15", price: 890, unit: "за шт", img: "💧" },
         "teplocomheat": { brand: "Теплоком", title: "Теплосчётчик СТ-Э-01", sku: "TEP.STE.01", price: 8500, unit: "за шт", img: "📈" }
     };
+    // Итоговая база: внешний датасет (3613 товаров) — основа, legacy-товары добавляются сверху (id не конфликтуют).
+    const productsDB = Object.assign({}, window.PRODUCTS_DB || {}, LEGACY_PRODUCTS);
 
     // ==================== LOCALSTORAGE & TOOLS ====================
     const CART_KEY = 'santehnika_cart';
@@ -357,64 +362,8 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Каталог фильтр
-    const catView = document.getElementById('categoriesView');
-    const prodView = document.getElementById('productsView');
-    const btnBack = document.getElementById('btnBack');
-    if (catView && prodView) {
-        window.showAllCategories = () => {
-            catView.style.display = ''; prodView.style.display = 'none'; btnBack.style.display = 'none';
-            document.querySelectorAll('.products-section').forEach(s => { s.classList.remove('active'); s.style.display = ''; });
-            document.querySelectorAll('.product-card').forEach(c => { c.style.display = ''; });
-        };
-        window.filterCategory = (cat) => {
-            catView.style.display = 'none'; prodView.style.display = ''; btnBack.style.display = 'inline-flex';
-            document.querySelectorAll('.products-section').forEach(s => { s.classList.remove('active'); s.style.display = ''; });
-            document.querySelectorAll('.product-card').forEach(c => { c.style.display = ''; });
-            const t = document.getElementById('cat-' + cat);
-            if (t) t.classList.add('active');
-        };
-        if (params.get('category')) filterCategory(params.get('category'));
-
-        // Режим поиска (?search=...): показываем только подходящие товары
-        const searchQuery = params.get('search');
-        if (searchQuery) {
-            const q = searchQuery.trim().toLowerCase();
-            if (q) {
-                const searchInput = searchForm ? searchForm.querySelector('.top-bar__search-input') : null;
-                if (searchInput) searchInput.value = searchQuery;
-
-                catView.style.display = 'none';
-                prodView.style.display = '';
-                btnBack.style.display = 'inline-flex';
-                document.querySelectorAll('.products-section').forEach(s => { s.classList.remove('active'); s.style.display = 'none'; });
-
-                let totalMatches = 0;
-                document.querySelectorAll('.products-section').forEach(section => {
-                    let sectionMatches = 0;
-                    section.querySelectorAll('.product-card').forEach(card => {
-                        const m = (card.getAttribute('href') || '').match(/[?&]id=([^&]+)/);
-                        const product = m ? productsDB[decodeURIComponent(m[1])] : null;
-                        const match = !!product && [product.title, product.brand, product.sku].some(field => String(field).toLowerCase().includes(q));
-                        card.style.display = match ? '' : 'none';
-                        if (match) sectionMatches++;
-                    });
-                    section.style.display = sectionMatches ? 'block' : 'none';
-                    totalMatches += sectionMatches;
-                });
-
-                const pageTitle = document.getElementById('pageTitle');
-                const pageSubtitle = document.getElementById('pageSubtitle');
-                if (pageTitle) pageTitle.textContent = totalMatches ? `Поиск: «${searchQuery}»` : 'Ничего не найдено';
-                if (pageSubtitle) pageSubtitle.textContent = totalMatches ? `Найдено товаров: ${totalMatches}` : 'По вашему запросу товаров не найдено';
-
-                if (!totalMatches) {
-                    const safeQuery = searchQuery.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-                    prodView.innerHTML = '<div class="empty-state"><div class="empty-state__icon">🔍</div><h2>Ничего не найдено</h2><p>По запросу «' + safeQuery + '» нет совпадений. Проверьте артикул или попробуйте другой запрос.</p><a href="catalog.html" class="btn btn--cart" style="margin-top:16px;">← Вернуться в каталог</a></div>';
-                }
-            }
-        }
-    }
+    // Каталог рендерится в js/catalog.js из window.PRODUCTS_DB (#catalogGrid).
+    // Старые filterCategory/showAllCategories удалены — их предоставляет catalog.js.
 
     // Dropdown
     const cBtn = document.getElementById('catalogBtn');
@@ -688,7 +637,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="cookie-modal">
                 <h3 class="cookie-modal__title">🍪 Об использовании файлов cookie</h3>
                 <div class="cookie-modal__text">
-                    <p>ООО «Сантехника и Вентиляция» (г. Мурманск, пр-кт Кольский, д. 174, к. 1) использует файлы cookie и локальное хранилище браузера (localStorage) исключительно для технических нужд:</p>
+                    <p>ИП — магазин «Сантехника и Вентиляция» (г. Мурманск, пр-кт Кольский, д. 174, к. 1) использует файлы cookie и локальное хранилище браузера (localStorage) исключительно для технических нужд:</p>
                     <ul>
                         <li>сохранение корзины и избранного в вашем браузере;</li>
                         <li>запоминание принятия данного уведомления;</li>
