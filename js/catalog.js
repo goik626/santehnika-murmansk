@@ -218,6 +218,8 @@
             html += '<button class="chip' + (state.cat === c[0] ? ' active' : '') + dim + '" type="button" data-cat="' + c[0] + '"' + (n === 0 ? ' style="opacity:0.45"' : '') + '>' + c[2] + ' ' + esc(c[1]) + ' <span class="chip__count">' + n + '</span></button>';
         });
         chipsEl.innerHTML = html;
+        // Синхронизировать счётчики в выпадающем меню «Каталог товаров» со счётчиками чипов.
+        if (window.updateMenuCounts) window.updateMenuCounts(counts);
     }
 
     // Чипы подкатегорий: видны только при выбранной категории (не «Все товары»).

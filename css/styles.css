@@ -42,9 +42,11 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 .catalog__arrow { font-size: 10px; transition: transform 0.2s; }
 .catalog__dropdown { position: absolute; top: 100%; left: 0; margin-top: 8px; min-width: 280px; background: white; border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: var(--shadow-md); display: none; flex-direction: column; z-index: 1001; }
 .catalog__dropdown.active { display: flex; }
-.catalog__item { padding: 12px 16px; color: var(--color-text); border-bottom: 1px solid var(--color-border); }
+.catalog__item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; color: var(--color-text); border-bottom: 1px solid var(--color-border); }
 .catalog__item:last-child { border-bottom: none; }
 .catalog__item:hover { background: #F1F5F9; color: var(--color-primary); padding-left: 20px; }
+.catalog__count { display: none; flex: none; padding: 1px 8px; border-radius: 999px; background: var(--color-bg); color: var(--color-text-light); font-size: 11px; font-weight: 700; }
+.catalog__item:hover .catalog__count { background: #DBEAFE; color: var(--logo-blue); }
 
 .header__nav { display: flex; gap: 24px; flex: 1; justify-content: center; }
 .nav__link { font-weight: 500; color: #CBD5E1; padding: 8px 0; position: relative; }
@@ -521,6 +523,11 @@ html, body { overflow-x: hidden; }
     .catalog-controls__search { display: none !important; }
     /* Мобайл: простыня чипсов категорий скрыта (выбор категории есть в кнопке «Каталог товаров ▼») */
     .catalog-chips { display: none !important; }
+    /* Мобайл: счётчики товаров в выпадающем меню видны только здесь (по ТЗ — только ≤768px).
+       На дескпере .catalog__count скрыт базовым правилом (~строка 48).
+       Без !important: JS скрывает бейдж с нулём инлайном (style.display='none'), и это
+       должно перебивать правило здесь; само правило применяется только на мобильных. */
+    .catalog__count { display: inline-block; }
 }
 
 @media (max-width: 360px) {

@@ -148,6 +148,78 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    // ==================== СЧЁТЧИКИ В ВЫПАДАЮЩЕМ МЕНЮ «КАТАЛОГ ТОВАРОВ» ====================
+    // Таблица «основание слова → категория» продублирована из CAT_ORDER (js/catalog.js),
+    // чтобы цифры в выпадающем меню на всех страницах совпадали с цифрами чипов в catalog.html.
+    const MENU_CAT_STEMS = [
+        ['boilers', ['котл', 'водонагреват', 'бойлер']],
+        ['pumps', ['насос', 'станци', 'циркуляц']],
+        ['ventilation', ['вентил', 'канал', 'решет', 'решётк', 'диффузор', 'воздуховод', 'заслонк']],
+        ['towel', ['полотенцесуш']],
+        ['bathroom', ['унитаз', 'биде', 'смыв', 'инсталляц', 'смесител', 'душ', 'раковин', 'умывальник', 'сифон', 'трап', 'шланг', 'водорозетк', 'держател', 'крючок', 'крышк', 'сидени', 'дверц', 'гигиен', 'лейк', 'ванн', 'излив']],
+        ['electric', ['розетк', 'выключател', 'светильник', 'ламп', 'кабел', 'wago', 'этюд', 'скоб', 'удлинител', 'клемм', 'подрозетник', 'автомат', 'нагревател', 'провод', 'штекер', 'отражател']],
+        ['valves', ['клапан', 'задвиж', 'обратн', 'манометр', 'предохранител', 'счетчик', 'кран', 'картридж', 'фильтр', 'редуктор']],
+        ['radiators', ['радиатор', 'секци', 'батаре', 'регистр', 'конвектор', 'термостат', 'термоголовк', 'коллектор']],
+        ['fasteners', ['дюбель', 'саморез', 'шуруп', 'гвозд', 'болт', 'гайк', 'шайб', 'заклепк', 'стяжк', 'прокладк', 'кольц', 'шпильк']],
+        ['pipes', ['труб', 'фитинг', 'муфт', 'тройник', 'отвод', 'переход', 'заглуш', 'крестовин', 'ниппель', 'штуцер', 'обвод', 'бурт', 'гильз', 'адаптер', 'вставк', 'седло', 'колпачк', 'пресс', 'угол', 'соединител', 'хомут', 'сгон', 'ответв', 'манжет', 'фланец', 'патруб', 'колен', 'эксцентрик', 'megapress']],
+        ['tools', ['ключ', 'сварочн', 'паяльник', 'тиски', 'сверл', 'бур', 'абразив']],
+        ['misc', []]
+    ];
+    // Слаг пункта меню может отличаться от слага классификатора (devices → electric).
+    const MENU_SLUG_ALIAS = { devices: 'electric' };
+
+    // Тот же алгоритм, что и resolveCat в catalog.js: первое слово товара начинается с основания.
+    function menuResolveCat(title) {
+        const words = String(title || '').toLowerCase().split(/[^a-zа-яё0-9]+/).filter(Boolean);
+        for (let i = 0; i < MENU_CAT_STEMS.length; i++) {
+            const stems = MENU_CAT_STEMS[i][1];
+            for (let j = 0; j < words.length; j++) {
+                for (let k = 0; k < stems.length; k++) {
+                    if (words[j].indexOf(stems[k]) === 0) return MENU_CAT_STEMS[i][0];
+                }
+            }
+        }
+        return 'misc';
+    }
+
+    // Цифры рядом с названиями категорий в выпадающем меню «Каталог товаров».
+    // countsOverride — готовая карта «slug → количество» (её передаёт catalog.js при поиске,
+    // чтобы цифры в меню совпадали с цифрами чипов). Без аргумента считает по всей базе.
+    window.updateMenuCounts = function (countsOverride) {
+        const drop = document.getElementById('catalogDropdown');
+        if (!drop) return;
+        let counts;
+        if (countsOverride) {
+            counts = countsOverride;
+        } else {
+            const DB = window.PRODUCTS_DB || {};
+            counts = {};
+            Object.keys(DB).forEach(function (key) {
+                const cat = menuResolveCat(DB[key].title);
+                counts[cat] = (counts[cat] || 0) + 1;
+            });
+        }
+        let total = 0;
+        Object.keys(counts).forEach(function (c) { total += counts[c] || 0; });
+        drop.querySelectorAll('.catalog__item').forEach(function (a) {
+            const onclick = a.getAttribute('onclick') || '';
+            let key = null;
+            const m = onclick.match(/filterCategory\(\s*['"]([^'"]+)['"]\s*\)/);
+            if (m) key = MENU_SLUG_ALIAS[m[1]] || m[1];
+            else if (onclick.indexOf('showAllCategories') !== -1) key = 'all';
+            if (!key) return;
+            const n = key === 'all' ? total : (counts[key] || 0);
+            let badge = a.querySelector('.catalog__count');
+            if (!badge) {
+                badge = document.createElement('span');
+                badge.className = 'catalog__count';
+                a.appendChild(badge);
+            }
+            badge.textContent = n;
+            badge.style.display = n > 0 ? '' : 'none';
+        });
+    };
+
     window.changeCartQty = function(id, delta) {
         let cart = getCart();
         let item = cart.find(i => i.id === id);
@@ -245,6 +317,7 @@ document.addEventListener('DOMContentLoaded', function() {
     updateCartBadge();
     updateFavCounter();
     injectFavHearts();
+    updateMenuCounts();
 
     // Кнопка «Корзина» в шапке (#cartBtn) — переход на cart.html с любой страницы
     const cartBtn = document.getElementById('cartBtn');
