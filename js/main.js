@@ -49,6 +49,10 @@ document.addEventListener('DOMContentLoaded', function() {
     // совпадений нет — тогда вызывающий код откатывается на эмодзи из p.img.
     window.getProductImage = function (p) {
         if (!p) return '';
+        // 1) Живые фото по артикулу (js/custom-photos.js) — приоритет над студийным подбором
+        const customList = getCustomPhotosList(p);
+        if (customList) return 'images/products/' + customList[0];
+        // 2) Фоллбэк: подбор по ключевым словам в названии
         const s = String(p.title || '').toLowerCase();
         const f = name => 'images/products/' + name + '.jpg';
         if (/полотенцесушител/.test(s)) return f('towel-rail');
@@ -80,6 +84,35 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         if (/ванн/.test(s)) return /сталь|чугун|чуг/.test(s) ? f('bath-steel') : f('bath-acrylic');
         return '';
+    };
+
+    // ==================== ЖИВЫЕ ФОТО ПО АРТИКУЛУ (js/custom-photos.js) ====================
+    // Индекс словаря CUSTOM_PHOTOS в нижнем регистре — поиск по артикулу нечувствителен
+    // к регистру и пробелам по краям. Возвращает массив имён файлов или null.
+    let _customPhotosIndex = null;
+    function getCustomPhotosList(p) {
+        if (!p || !p.sku) return null;
+        if (!_customPhotosIndex) {
+            _customPhotosIndex = Object.create(null);
+            const src = window.CUSTOM_PHOTOS || {};
+            Object.keys(src).forEach(function (k) {
+                _customPhotosIndex[String(k).trim().toLowerCase()] = src[k];
+            });
+        }
+        const list = _customPhotosIndex[String(p.sku).trim().toLowerCase()];
+        if (!Array.isArray(list)) return null;
+        const files = list.map(function (n) { return String(n || '').trim(); }).filter(Boolean);
+        return files.length ? files : null;
+    }
+
+    // Галерея товара для карточки: 2–3 живых ракурса по артикулу, иначе одно фото getProductImage.
+    window.getProductGallery = function (p) {
+        const custom = getCustomPhotosList(p);
+        if (custom && custom.length >= 2) {
+            return custom.slice(0, 3).map(function (n) { return 'images/products/' + n; });
+        }
+        const main = window.getProductImage(p);
+        return main ? [main] : [];
     };
 
     // HTML изображения товара: реальный <img> при наличии фото, иначе эмодзи из p.img.
@@ -199,21 +232,16 @@ document.addEventListener('DOMContentLoaded', function() {
     // Таблица «основание слова → категория» продублирована из CAT_ORDER (js/catalog.js),
     // чтобы цифры в выпадающем меню на всех страницах совпадали с цифрами чипов в catalog.html.
     const MENU_CAT_STEMS = [
-        ['boilers', ['котл', 'водонагреват', 'бойлер']],
-        ['pumps', ['насос', 'станци', 'циркуляц']],
-        ['ventilation', ['вентил', 'канал', 'решет', 'решётк', 'диффузор', 'воздуховод', 'заслонк']],
-        ['towel', ['полотенцесуш']],
-        ['bathroom', ['унитаз', 'биде', 'смыв', 'инсталляц', 'смесител', 'душ', 'раковин', 'умывальник', 'сифон', 'трап', 'шланг', 'водорозетк', 'держател', 'крючок', 'крышк', 'сидени', 'дверц', 'гигиен', 'лейк', 'ванн', 'излив']],
-        ['electric', ['розетк', 'выключател', 'светильник', 'ламп', 'кабел', 'wago', 'этюд', 'скоб', 'удлинител', 'клемм', 'подрозетник', 'автомат', 'нагревател', 'провод', 'штекер', 'отражател']],
-        ['valves', ['клапан', 'задвиж', 'обратн', 'манометр', 'предохранител', 'счетчик', 'кран', 'картридж', 'фильтр', 'редуктор']],
-        ['radiators', ['радиатор', 'секци', 'батаре', 'регистр', 'конвектор', 'термостат', 'термоголовк', 'коллектор']],
-        ['fasteners', ['дюбель', 'саморез', 'шуруп', 'гвозд', 'болт', 'гайк', 'шайб', 'заклепк', 'стяжк', 'прокладк', 'кольц', 'шпильк']],
-        ['pipes', ['труб', 'фитинг', 'муфт', 'тройник', 'отвод', 'переход', 'заглуш', 'крестовин', 'ниппель', 'штуцер', 'обвод', 'бурт', 'гильз', 'адаптер', 'вставк', 'седло', 'колпачк', 'пресс', 'угол', 'соединител', 'хомут', 'сгон', 'ответв', 'манжет', 'фланец', 'патруб', 'колен', 'эксцентрик', 'megapress']],
-        ['tools', ['ключ', 'сварочн', 'паяльник', 'тиски', 'сверл', 'бур', 'абразив']],
+        ['bathroom', ['унитаз', 'биде', 'смыв', 'инсталляц', 'смесител', 'душ', 'раковин', 'умывальник', 'сифон', 'трап', 'шланг', 'водорозетк', 'держател', 'крючок', 'крышк', 'сидени', 'дверц', 'гигиен', 'лейк', 'ванн', 'излив', 'полотенцесуш', 'тэн', 'тда']],
+        ['ventilation', ['вентил', 'канал', 'решет', 'решётк', 'диффузор', 'воздуховод', 'заслонк', 'кондицион', 'увлажнител', 'осушител']],
+        ['heating', ['котл', 'котёл', 'водонагреват', 'бойлер', 'насос', 'станци', 'циркуляц', 'радиатор', 'секци', 'батаре', 'регистр', 'конвектор', 'термостат', 'терморегулятор', 'термоголовк', 'коллектор', 'нагревател', 'тепл', 'тёпл']],
+        ['engineering', ['труб', 'канализац', 'фитинг', 'муфт', 'тройник', 'отвод', 'переход', 'заглуш', 'крестовин', 'ниппель', 'штуцер', 'обвод', 'бурт', 'гильз', 'адаптер', 'вставк', 'седло', 'колпачк', 'пресс', 'угол', 'соединител', 'хомут', 'сгон', 'ответв', 'манжет', 'фланец', 'патруб', 'колен', 'эксцентрик', 'megapress', 'клапан', 'задвиж', 'обратн', 'манометр', 'предохранител', 'счетчик', 'счётчик', 'кран', 'картридж', 'фильтр', 'редуктор']],
+        ['electric_tools', ['розетк', 'выключател', 'светильник', 'ламп', 'кабел', 'wago', 'этюд', 'скоб', 'удлинител', 'клемм', 'подрозетник', 'автомат', 'провод', 'штекер', 'отражател', 'дюбель', 'саморез', 'шуруп', 'гвозд', 'болт', 'гайк', 'шайб', 'заклепк', 'стяжк', 'прокладк', 'кольц', 'шпильк', 'ключ', 'сварочн', 'паяльник', 'тиски', 'сверл', 'бур', 'абразив']],
         ['misc', []]
     ];
-    // Слаг пункта меню может отличаться от слага классификатора (devices → electric).
-    const MENU_SLUG_ALIAS = { devices: 'electric' };
+    // Слаги пунктов меню теперь совпадают со слагами классификатора (CAT_ORDER в js/catalog.js),
+    // поэтому таблица алиасов пуста (оставлена для совместимости с updateMenuCounts).
+    const MENU_SLUG_ALIAS = {};
 
     // Тот же алгоритм, что и resolveCat в catalog.js: первое слово товара начинается с основания.
     function menuResolveCat(title) {
@@ -254,6 +282,18 @@ document.addEventListener('DOMContentLoaded', function() {
             const m = onclick.match(/filterCategory\(\s*['"]([^'"]+)['"]\s*\)/);
             if (m) key = MENU_SLUG_ALIAS[m[1]] || m[1];
             else if (onclick.indexOf('showAllCategories') !== -1) key = 'all';
+            if (!key) {
+                // Страницы без catalog.js используют href="catalog.html?category=<slug>" —
+                // читаем слаг из href, чтобы счётчики работали на всех страницах.
+                const href = a.getAttribute('href') || '';
+                const hm = href.match(/[?&]category=([^&#]+)/);
+                if (hm) {
+                    const slug = decodeURIComponent(hm[1]);
+                    key = MENU_SLUG_ALIAS[slug] || slug;
+                } else if (/^catalog\.html$/.test(href)) {
+                    key = 'all';
+                }
+            }
             if (!key) return;
             const n = key === 'all' ? total : (counts[key] || 0);
             let badge = a.querySelector('.catalog__count');
@@ -370,6 +410,25 @@ document.addEventListener('DOMContentLoaded', function() {
     const cartBtn = document.getElementById('cartBtn');
     if (cartBtn) cartBtn.addEventListener('click', () => { window.location.href = 'cart.html'; });
 
+    // Лайтбокс: полноэкранный просмотр фото товара (клик по фону / ✕ / Escape)
+    function openPhotoLightbox(src, alt) {
+        const overlay = document.createElement('div');
+        overlay.className = 'photo-lightbox';
+        overlay.innerHTML =
+            '<button type="button" class="photo-lightbox__close" aria-label="Закрыть">✕</button>' +
+            '<img class="photo-lightbox__img" src="' + src + '" alt="' + String(alt || '').replace(/"/g, '&quot;') + '">';
+        function close() {
+            overlay.remove();
+            document.removeEventListener('keydown', onKey);
+        }
+        function onKey(e) { if (e.key === 'Escape') close(); }
+        overlay.addEventListener('click', function (e) {
+            if (e.target === overlay || e.target.classList.contains('photo-lightbox__close')) close();
+        });
+        document.addEventListener('keydown', onKey);
+        document.body.appendChild(overlay);
+    }
+
     // Страница товара
     const params = new URLSearchParams(window.location.search);
     const pid = params.get('id');
@@ -379,7 +438,46 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('breadcrumbCategory').textContent = p.brand;
         document.getElementById('breadcrumbCategory').href = `catalog.html`;
         document.getElementById('breadcrumbProduct').textContent = p.title;
-        document.getElementById('productImage').innerHTML = productImageHtml(p) || '📦';
+        // Галерея: живые фото по артикулу (js/custom-photos.js) либо одно фото getProductImage
+        const gallery = window.getProductGallery(p);
+        const mainBox = document.getElementById('productImage');
+        const thumbsBox = document.getElementById('productThumbs') || document.querySelector('.product-thumbnails');
+        const altText = String(p.title || '').replace(/"/g, '&quot;');
+        mainBox.innerHTML = productImageHtml(p) || '📦';
+        mainBox.classList.toggle('has-photo', !!mainBox.querySelector('img'));
+
+        function showMainPhoto(src) {
+            mainBox.innerHTML = '<img src="' + src + '" alt="' + altText + '">';
+            mainBox.classList.add('has-photo');
+        }
+
+        if (thumbsBox) {
+            if (gallery.length <= 1) {
+                thumbsBox.innerHTML = '';
+                thumbsBox.style.display = 'none';
+            } else {
+                thumbsBox.style.display = '';
+                thumbsBox.innerHTML = gallery.map(function (src, i) {
+                    return '<div class="thumb' + (i === 0 ? ' active' : '') + '" data-src="' + src + '" title="Показать фото ' + (i + 1) + '">' +
+                        '<img src="' + src + '" alt="' + altText + ' — ракурс ' + (i + 1) + '" loading="lazy"></div>';
+                }).join('');
+                thumbsBox.querySelectorAll('.thumb').forEach(function (th) {
+                    th.addEventListener('click', function () {
+                        thumbsBox.querySelectorAll('.thumb').forEach(function (t) { t.classList.remove('active'); });
+                        th.classList.add('active');
+                        showMainPhoto(th.getAttribute('data-src'));
+                    });
+                });
+            }
+        }
+
+        // Лайтбокс по клику на главное фото
+        mainBox.addEventListener('click', function () {
+            const img = mainBox.querySelector('img');
+            if (!img) return;
+            openPhotoLightbox(img.getAttribute('src'), img.alt || '');
+        });
+
         document.getElementById('productBrand').textContent = p.brand;
         document.getElementById('productTitle').textContent = p.title;
         document.getElementById('productSku').textContent = p.sku;
@@ -387,8 +485,12 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('productPrice').textContent = p.price.toLocaleString('ru') + ' ₽';
         document.getElementById('productUnit').textContent = p.unit;
         
-        // Заглушка характеристик
-        document.getElementById('productSpecsList').innerHTML = `<li><span>Артикул:</span> <span>${p.sku}</span></li><li><span>Бренд:</span> <span>${p.brand}</span></li><li><span>Наличие:</span> <span style="color:#16a34a">✅ На складе</span></li>`;
+        // Характеристики: артикул, бренд, ед. изм. и наличие из данных товара
+        const stockCount = parseInt(p.stock, 10);
+        const stockHtml = stockCount > 0
+            ? '<span style="color:#16a34a;font-weight:600">✅ В наличии: ' + stockCount + ' ' + (p.unit || 'шт.') + '</span>'
+            : '<span style="color:#d97706;font-weight:600">🕒 Под заказ (уточняйте наличие)</span>';
+        document.getElementById('productSpecsList').innerHTML = `<li><span>Артикул:</span> <span>${p.sku}</span></li><li><span>Бренд:</span> <span>${p.brand}</span></li><li><span>Единица измерения:</span> <span>${p.unit || 'шт.'}</span></li><li><span>Наличие:</span> ${stockHtml}</li>`;
         document.getElementById('productBenefits').innerHTML = `<span>🚚 Доставка 1 день</span><span>📜 Сертификат</span><span>🔄 Возврат 14 дней</span>`;
         
         updateFavBtn(pid);

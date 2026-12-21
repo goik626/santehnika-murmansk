@@ -52,14 +52,12 @@
                     </button>
                     <div class="catalog__dropdown" id="catalogDropdown">
                         <a href="catalog.html" class="catalog__item">📦 Все категории</a>
-                        <a href="catalog.html?category=pipes" class="catalog__item">🔩 Трубы и фитинги</a>
-                        <a href="catalog.html?category=radiators" class="catalog__item">🔥 Арматура для радиаторов</a>
-                        <a href="catalog.html?category=pumps" class="catalog__item">⚙️ Насосное оборудование</a>
+                        <a href="catalog.html?category=bathroom" class="catalog__item">🚿 Сантехника и смесители</a>
                         <a href="catalog.html?category=ventilation" class="catalog__item">💨 Вентиляция и климат</a>
-                        <a href="catalog.html?category=boilers" class="catalog__item">🔥 Котлы и котельные</a>
-                        <a href="catalog.html?category=towel" class="catalog__item">🚿 Полотенцесушители</a>
-                        <a href="catalog.html?category=valves" class="catalog__item">🔧 Запорная арматура</a>
-                        <a href="catalog.html?category=devices" class="catalog__item">📊 Измерительные приборы</a>
+                        <a href="catalog.html?category=heating" class="catalog__item">🔥 Отопление и котлы</a>
+                        <a href="catalog.html?category=engineering" class="catalog__item">🔧 Инженерные системы и трубы</a>
+                        <a href="catalog.html?category=electric_tools" class="catalog__item">⚡ Электрика и инструмент</a>
+                        <a href="catalog.html?category=misc" class="catalog__item">📦 Прочее</a>
                     </div>
                 </div>
             </div>
@@ -98,11 +96,9 @@
                 <!-- Левая часть: Галерея -->
                 <div class="product-gallery">
                     <div class="product-main-image" id="productImage">📦</div>
-                    <div class="product-thumbnails">
-                        <div class="thumb active">📷</div>
-                        <div class="thumb">📦</div>
-                        <div class="thumb">📄</div>
-                    </div>
+                    <!-- Миниатюры ракурсов рендерит js/main.js по js/custom-photos.js; при 1 фото блок скрывается -->
+                    <div class="product-thumbnails" id="productThumbs"></div>
+                    <p class="product-photo-note">Внешний вид товара может незначительно отличаться от изображения на сайте</p>
                 </div>
 
                 <!-- Правая часть: Информация -->
@@ -153,6 +149,7 @@
     </footer>
 
     <script src="js/products.js"></script>
+    <script src="js/custom-photos.js"></script>
     <script src="js/main.js"></script>
 <script>
     // Кнопки страницы товара: id берём из URL (?id=...)
