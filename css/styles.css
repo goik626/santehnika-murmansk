@@ -500,8 +500,18 @@ html, body { overflow-x: hidden; }
 .chip.active .chip__count { background: rgba(255, 255, 255, 0.25); color: #fff; }
 .chip__count { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--color-bg); color: var(--color-text-light); font-size: 11px; font-weight: 700; }
 
-.catalog-subchips { display: none; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.catalog-subchips .chip { padding: 5px 12px; font-size: 12px; }
+/* Второй уровень фильтрации — витрина крупных квадратных плиток (в стиле «Аквамир»).
+   Базовый display: grid; JS управляет видимостью инлайном style.display ('' / 'none'),
+   поэтому здесь именно grid — иначе витрина никогда бы не показалась. */
+#catalogSubchips { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 14px; margin: 16px 0 22px; }
+.subcat-tile { position: relative; aspect-ratio: 1 / 1; background: #FFFFFF; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; font-family: inherit; cursor: pointer; overflow: hidden; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease; }
+.subcat-tile:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(37, 99, 235, 0.16); border-color: var(--logo-blue); }
+.subcat-tile.active { border-color: var(--logo-blue); background: #eff6ff; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+.subcat-tile__img { width: 100%; height: 65%; display: flex; align-items: center; justify-content: center; }
+.subcat-tile__img img { width: 100%; height: 100%; object-fit: contain; box-sizing: border-box; }
+.subcat-tile__title { font-size: 14px; font-weight: 700; color: var(--color-dark); line-height: 1.25; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.subcat-tile__count { position: absolute; top: 10px; right: 10px; padding: 1px 8px; border-radius: 999px; background: var(--color-bg); color: var(--color-text-light); font-size: 11px; font-weight: 700; }
+.subcat-tile.active .subcat-tile__count { background: var(--logo-blue); color: #fff; }
 
 .catalog-info { font-size: 14px; color: var(--color-text-light); }
 .catalog-info b { color: var(--color-dark); }
@@ -523,6 +533,8 @@ html, body { overflow-x: hidden; }
     .catalog-controls__search { display: none !important; }
     /* Мобайл: простыня чипсов категорий скрыта (выбор категории есть в кнопке «Каталог товаров ▼») */
     .catalog-chips { display: none !important; }
+    /* Мобайл: витрину подкатегорий НЕ скрываем (в отличие от чипсов категорий) — 2 колонки */
+    #catalogSubchips { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     /* Мобайл: счётчики товаров в выпадающем меню видны только здесь (по ТЗ — только ≤768px).
        На дескпере .catalog__count скрыт базовым правилом (~строка 48).
        Без !important: JS скрывает бейдж с нулём инлайном (style.display='none'), и это
