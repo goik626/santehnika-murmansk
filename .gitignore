@@ -1,0 +1,18 @@
+# Служебные/временные файлы
+__pycache__/
+*.py
+*.log
+*.bak
+*.old
+tmp_*
+_*
+ignored_skus.json
+
+# Системный мусор
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Временные профили браузеров
+*/edge-profile/
+*/chrome-profile/
