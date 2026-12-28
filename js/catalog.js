@@ -31,12 +31,41 @@
     })();
 
     // Старые слаги (закладки, ?category=… в URL, внешние ссылки) → слаги дерева.
+    // Целевые значения — корневые слаги sanriks_tree.json (см. build_catalog_tree.py).
     var SLUG_ALIAS = {
-        devices: 'elec', electric: 'elec', fasteners: 'fast', tools: 'tool',
-        pipes: 'ppr', valves: 'val',
-        boilers: 'boil', pumps: 'pump', radiators: 'rad',
-        towel: 'fauc', bathroom: 'fauc', ventilation: 'vent',
-        heating: 'rad', engineering: 'val', electric_tools: 'elec', misc: 'other'
+        // Инструменты и расходные материалы
+        devices: 'instrumenty_i_raskhodnye_materialy',
+        electric: 'instrumenty_i_raskhodnye_materialy',
+        elec: 'instrumenty_i_raskhodnye_materialy',
+        electric_tools: 'instrumenty_i_raskhodnye_materialy',
+        tools: 'instrumenty_i_raskhodnye_materialy',
+        tool: 'instrumenty_i_raskhodnye_materialy',
+        fasteners: 'instrumenty_i_raskhodnye_materialy',
+        fast: 'instrumenty_i_raskhodnye_materialy',
+        // Инженерная сантехника (трубы, арматура, вентиляция)
+        pipes: 'inzhenernaya_santekhnika',
+        ppr: 'inzhenernaya_santekhnika',
+        valves: 'inzhenernaya_santekhnika',
+        val: 'inzhenernaya_santekhnika',
+        engineering: 'inzhenernaya_santekhnika',
+        ventilation: 'inzhenernaya_santekhnika',
+        vent: 'inzhenernaya_santekhnika',
+        // Отопление и насосное оборудование
+        boilers: 'otopitelnoe_i_nasosnoe_oborudovanie',
+        boil: 'otopitelnoe_i_nasosnoe_oborudovanie',
+        heating: 'otopitelnoe_i_nasosnoe_oborudovanie',
+        radiators: 'otopitelnoe_i_nasosnoe_oborudovanie',
+        rad: 'otopitelnoe_i_nasosnoe_oborudovanie',
+        pumps: 'otopitelnoe_i_nasosnoe_oborudovanie',
+        pump: 'otopitelnoe_i_nasosnoe_oborudovanie',
+        // Бытовая сантехника (смесители, ванна)
+        towel: 'bytovaya_santekhnika',
+        bathroom: 'bytovaya_santekhnika',
+        faucet: 'bytovaya_santekhnika',
+        fauc: 'bytovaya_santekhnika',
+        // Прочее
+        misc: 'tovary_dlya_doma_i_sada',
+        other: 'tovary_dlya_doma_i_sada'
     };
 
     // Подкатегории категории → список троек [«Человеческое название», основание слова, фото].
